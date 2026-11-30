@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09_script</title>
+</head>
+<body>
+    <h1>09_script</h1>
+    <script>
+        /*
+	5 + 3 = x		(수학)
+
+	x = 5 + 3		(프로그램)
+
+	상수 : 변하지 않는 값 - 5, 3
+	변수 : 값을 저장하는 메모리 공간 - x
+	연산자 : 항을 재료로 하여 계산후 리턴 - + , =        
+        
+        
+        */
+        console.log("hello world")    // 콘솔창에 출력
+        document.write("안녕 스크립트") //html 문서에 출력
+
+        console.log(5+3)
+        //5 + 3 = x
+        x = 5 + 3
+        console.log(x)
+        document.write(x)
+
+        //console.log(a)  정의되지 않은 변수 사용불가
+        a = 10      // 변수 선언 및 초기화
+                    // 변수 : a , 초기화 : 7 대입
+        b = 7
+        a = 20      //대입 : 초기화된 변수에 값 넣기
+        console.log("산술연산자-----------------")
+        console.log(a + b)
+        console.log(a - b)
+        console.log(a * b)
+        console.log(a / b)
+        console.log(a % b)
+
+        // 증감연산 ++, --
+        a = a+1
+        console.log(a)
+        a++ // a = a+1
+        console.log(a)
+        ++a
+        console.log(a)
+        console.log("-----------------")
+        console.log(a++) // 후치연산 : ++ 계산 전 리턴(출력됨)
+                         // 출력 후 ++ 연산
+        console.log(a)
+        console.log("-----------------")
+        console.log(++a) // 전치연산 : ++ 계산 후 리턴(출력됨)
+        console.log(a)
+        a--
+        console.log(a)
+        //a**
+        //a//
+        //a%%
+
+        console.log("복합할당연산자 -----------------")
+   
+        a = a + 3
+        console.log(a)
+        a += 4
+        console.log(a)
+        a -= 20
+        console.log(a)
+        a *= 4
+        console.log(a)
+        a /= 2
+        console.log(a)
+        a %= 6
+        console.log(a)
+
+        a = "장동건"    // "" or '' 문자열로 인식
+        b = "정우성"
+        //a = 차은우    차은우 - 변수 명령어 인식 ==> 존재하지 않으므로 에러발생
+        console.log(a + b)  // 문자열인경우 문자열 결합
+        console.log(a - b)  // NaN (Not a Number)
+        console.log(a * b)
+        console.log(a / b)
+        console.log(a % b)
+        a = 15 ; b = 7   // ; 명령어 종결 구문
+        console.log(a+" + " + b + " : "+(a+b))
+        console.log(3 + 4 * 5)
+        console.log((3 + 4) * 5)
+
+        console.log("비교연산자-----------------")
+        // 결과 : boolean  - true(참) , false(거짓)
+        a = 10; b = 10
+        console.log(a > b)  //초과
+        console.log(a >= b)  //이상    => 에러
+        console.log(a <= b)  //이하
+        console.log(a < b)  //미만
+        console.log(a == b)  //같다
+        console.log(a != b)  //다르다
+
+        console.log("논리연산자-----------------")
+        // 항, 결과 : boolean  - true(참) , false(거짓)
+        a = false ; b = false
+        console.log(a && b) //and - 모두 true 일때 true
+        console.log(a || b) // or - 하나라도 true 일때 true
+        console.log(!a)     // not - 반대
+
+        age = 52
+        color = "녹색"
+        
+        //ageChk = age <= 30
+        //ccChk = color == "빨강"
+        //console.log(ageChk && ccChk)
+        //console.log(ageChk || ccChk)
+
+        console.log(age <= 30 && color == "빨강")
+        console.log(age <= 30+30 || color == "빨강")
+        //              2    1    4       3
+        console.log("----------------")
+        // true  : "" 제외한 문자열, 0을 제외한 숫자
+        // fasle : "", 0
+        console.log(true  && "아기상어")    //true  && true("아기상어") => true("아기상어")
+        console.log(false && "아기상어")    //false && true("아기상어") => false
+        console.log(true  && "")            //true && false("")        => false("")
+        console.log("----------------")
+        console.log(true  && 100)           //true  && true(100) => true(100)
+        console.log(false && 100)           //false && true(100) => false
+        console.log(true  && 0)             //true && false(0)   => false(0)
+        console.log("----------------")
+        a = 14
+        console.log(a % 3 == 0)
+        console.log(a % 3)
+
+        console.log("조건연산자----------------")
+        console.log(false ? "참이지롱" : "거짓부렁")
+        //          boolean ? true일때리턴 : false일때리턴
+        jum = 68
+        res = jum >=80 ? "합격" : "불합격"
+        console.log(jum+" : "+res)
+
+        a = 8
+        console.log(a % 3 ? "배수아님" : "3의배수")
+        res =   jum >=80 ? "우수" : 
+                jum >=60 ? "양호" :
+                jum >=40 ? "정상" :
+                "미달"
+        console.log(jum+" : "+res)
+
+        // 조건은 순차적으로 처리해야 한다
+        res =   jum >=80 ? "우수" : 
+                jum >=40 ? "정상" :
+                jum >=60 ? "양호" :
+                "미달"
+        console.log(jum+" : "+res)
+
+        /*
+        우선순위
+        ()
+        !
+        ++ --
+        * / %
+        + -
+        > >= <= < == !=
+        && ||
+        += -= *= /= %= =
+
+        변수명 규칙 : 
+        */
+
+        //3 = 4 숫자로 시작 불가
+        a3 = 4
+        //3a = 5
+        //+ = 6 특수기호 불가 : 예외 _
+        //c d = 6 띄어쓰기 불가
+        //var = 4 예약어 사용불가
+        국어 = 88   //금지
+
+        //유의미한 이름으로 지정
+        //학생번호
+        studentnumber = 23
+        console.log(studentnumber)
+        // 긴 이름은 단순화 => 앞글자, 자음
+        stnum = 34
+        console.log(stnum)
+
+        // 다중단어 합성일 경우
+        stNum = 17  // 카멜표기법 - 결합단어 첫글자 대문자(대소문자구분)
+        console.log(stNum)
+        st_num = 25  // 스네이크표기법(언더스코어) - 결합단어사이 _ (대소문자구분못함)
+        console.log(st_num)
+        /*
+        10_exam.html
+국어, 영어, 수학 점수를 가지고
+총점, 평균을 계산하세요
+평균의 점수를 이용하여 등급을 출력하세요
+90 점이상 : 수
+80 점이상 : 우
+70 점이상 : 미
+60 점이상 : 양
+나머지    : 가
+
+        
+        
+        */
+
+    </script>
+</body>
+</html>

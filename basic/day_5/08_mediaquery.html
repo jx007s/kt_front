@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08_mediaquery</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        /*데스크탑*/
+        section{
+            background-color: #ff0;
+            height: 100px;
+            /* width: 90%;  
+            % 부모 크기대비 
+            vw (viewport width) 크기대비
+            vh (viewport height) 크기대비
+            */
+            width: 90vw;
+        }
+        main{
+            margin: 20px auto;
+            border: 2px solid 333;
+            display: flex;
+            flex-wrap: wrap;
+            gap:10px;
+            justify-content: space-around;
+            align-items: center;
+
+            background-color: #fa0;
+            height: 300px;
+            /* width: 90vw; */
+            width: 1600px;
+            
+        }
+        main > div{
+            width: 150px;
+            height: 150px;
+            background-color: #faf;
+            
+        }
+
+
+        /* screen < 1024 태블릿 */
+        @media screen and (max-width:1024px) and (min-width:580px){
+            section{
+                background-color: #0f0;
+                height: 200px;
+            }
+            main{
+                width: 700px;
+                height: 400px;
+            }
+        }
+        /* screen < 580 핸드폰 */
+        @media screen and (max-width:580px){
+            section{
+                background-color: #fa0;
+                height: 300px;
+            }
+
+            main{
+                width: 200px;
+                height: 1500px;
+            }
+        }
+
+        /* screen > 1024 데스크탑*/
+        @media screen and (min-width:1024px){
+            section{
+                background-color: #0ff;
+                
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>08_mediaquery</h1>
+    <section></section>
+
+    <main>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </main>
+</body>
+</html>

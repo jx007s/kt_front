@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07_piano</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        section > div{
+            width: 100px;
+            height: 100px;
+            transition-duration: 0.5s;
+        }
+        section > div:hover{
+            width: 300px;
+        }
+        section > div:nth-of-type(1){background-color: #f00;}
+        section > div:nth-of-type(2){background-color: #fa0;}
+        section > div:nth-of-type(3){background-color: #ff0;}
+        section > div:nth-of-type(4){background-color: #0f0;}
+        section > div:nth-of-type(5){background-color: #00f;}
+        section > div:nth-of-type(6){background-color: #50a;}
+        section > div:nth-of-type(7){background-color: #f0f;}
+    </style>
+</head>
+<body>
+    <h1>07_piano</h1>
+    <section>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </section>
+    <!-- 
+        이미지 처럼 종횡비율 조정 불가
+        소리가 켜져 있을경우 자동시작 불가(브라우저 기본 기능)
+        autoplay 자동재생 (muted 필수)
+        controls 제어바 보이기
+        muted    음소거
+        loop     반복재생
+    -->
+    <video width="300px" src="../../fff/SampleVideo_1280x720_1mb.mp4" autoplay controls muted loop></video>
+
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/T3aY2JBSqI0?si=xE09mTwHtdcAKipG&amp;start=90" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</body>
+</html>

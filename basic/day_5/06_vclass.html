@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06_vclass</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        img{
+            width: 100px;
+            border: 5px solid #000;
+        }
+        img:hover{ /* :hover  가상클래스 선택자 , 상태선택자 
+                       hover(마우스 올린상태)
+            */
+            border: 5px solid #f00;
+        }
+        input:focus{/*커서가 선택*/
+            background-color: #ff0;
+        }
+
+        input:read-only{
+            background-color: #f0f;
+        }
+        #m, #f{
+            display: none;
+        }
+        input+div{
+            background-image: url(../../fff/off.png);
+            background-size: 20px;
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+        }
+        input:checked+div{
+            background-image: url(../../fff/on.png);
+        }
+        input[type=checkbox]{/*input 선택자에서 
+                type 이 checkbox 인 요소        */
+           width: 100px;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>06_vclass</h1>
+    <img src="../../fff/AKYO5468.JPG" alt="">
+    <form action="">
+        <table border="">
+            <tr>
+                <td>아이디</td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>추천인</td>
+                <td><input type="text" readonly value="내친구"></td>
+            </tr>
+            <tr>
+                <td>성별</td>
+                <td>
+                    
+                    <input id="m" type="radio" name="gender"><div></div>
+                    <label for="m">남자</label>
+                    <input id="f" type="radio" name="gender"><div></div>
+                    <label for="f">여자</label>
+                </td>
+            </tr>
+            <tr>
+                <td>취미</td>
+                <td>
+                    <input type="checkbox" >낚시
+                    <input type="checkbox" >독서
+                    <input type="checkbox" >게임
+                
+                </td>
+            </tr>
+        </table>
+    </form>
+    <style>
+        main{
+            width: 200px;
+            height: 200px;
+            background-color: #ff0;
+        }
+        main>p:nth-child(2){
+            background-color: #0f0;
+        }
+        /*가상으로 추가*/
+        main>p:nth-child(2)::before{
+            content:"before 입니다";
+            display: block;
+            background-color: #f0f;
+
+        }
+
+        main>p:nth-child(2)::after{
+            content:"after 입니다";
+            display: block;
+            background-color: #0ff;
+
+        }
+
+        article{
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            background-color: #fa0;
+            padding: 20px;
+            border: 10px solid #f00;
+            margin: 10px;
+            
+        }
+        .ar2{
+            box-sizing: border-box;
+            /*
+            content-box(기본값) : width, heigth 외부 => padding, border, margin
+            border-box : width, heigth 내부 => padding, border  
+                         width, heigth 외부 => margin
+            */
+        }
+
+    </style>
+
+    <main>
+        <p>문단1</p>
+        <p>문단2</p>
+        <p>문단3</p>
+    </main>
+
+    <article>
+        내용1
+    </article>
+    <article class="ar2">
+        내용2
+    </article>
+
+</body>
+</html>
