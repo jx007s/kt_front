@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03_selector</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .box{
+            background-color: #ffa;
+            height: 300px;
+            margin: 30px;
+        }
+        .box h2{    /* 후손 선택자 : .box  안에 모든 h2 */
+            color: #f00;
+        }
+        .box > h2{    /* 자식 선택자 : .box 바로 밑에 h2 */
+            text-decoration: underline;
+        }
+        .box div > h3{ /* 후손 선택자 > 자식선택자 : .box  안에 모든 div > h3
+                                                    .box  > div > h3
+                                                    .box  > span > div > h3
+            */
+            background-color: #0f0;
+        }
+        .box > div > h3{ /* 자식 선택자 > 자식선택자 : .box  > div > h3 
+                                                    .box  > span > div > h3  적용안함
+            */
+            color: #00f;
+        }
+    </style>
+</head>
+<body>
+    <h1>03_selector</h1>
+    <div class="box">
+        box1입니다
+        <h2>box1 > h2입니다</h2>
+        <h3>box1 > h3 입니다</h3>
+        <div>box1 > div 입니다
+            <h2>box1 > div > h2입니다</h2>
+            <h3>box1 > div > h3 입니다</h3>
+        </div>
+    </div>
+
+    <div class="box">
+        box2입니다
+        <span>
+            box2 > span 입니다
+            <h2>box2 > span > h2입니다</h2>
+            <h3>box2 > span > h3 입니다</h3>
+            <div>box2 > span > div 입니다
+                <h2>box2 > span > div > h2입니다</h2>
+                <h3>box2 > span > div > h3 입니다</h3>
+            </div>
+        </span>
+    </div>
+
+</body>
+</html>

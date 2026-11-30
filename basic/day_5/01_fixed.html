@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01_fixed</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        img{
+            width: 1200px;
+        }
+        section{
+            width: 400px;
+            height: 1500px;
+            background-color: #ff0;
+
+        }
+        .st{
+            position: static;
+        }
+        .re{
+            position: relative;
+        }
+        .ab{
+            position: absolute;
+        }
+        .ff{
+            position: fixed;    /* 화면 기준 배치*/
+            width: 400px;
+            height: 100px;
+            background-color: #fa0;
+            right: 100px;
+            bottom: 100px;
+        }
+        .sti{
+            position: sticky;    /* 화면 기준 - 
+                    스크롤 전  : 기준위치보다 위,왼쪽 값이 클경우 페이지 기준 배치
+                    스크롤 하여 페이지 이동시 기준위치보다 위,왼쪽으로 이동시 fixed처럼 화면기준배치 */
+            left: 100px;
+            top: 100px;
+            width: 400px;
+            height: 100px;
+            background-color: #0ff;
+            
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <h1>01_fixed</h1>
+    <section class="st">
+        <h2>static</h2>
+        <P>
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet saepe, mollitia,
+            reiciendis debitis eaque iusto soluta nam eos, pariatur quos expedita rerum iure qui hic minus 
+            laboriosam cumque. Dolor, qui!
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet saepe, mollitia,
+            reiciendis debitis eaque iusto soluta nam eos, pariatur quos expedita rerum iure qui hic minus 
+            laboriosam cumque. Dolor, qui!
+            <img src="../../fff/CDCL8013.JPG" alt="">
+        </P>
+    </section>
+    
+    <main class="sti">
+        <h2>sticky</h2>
+        <p>화면기준이야</p>
+    </main>
+
+    <section class="re">
+        <h2>relative</h2>
+        <P>
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet saepe, mollitia,
+            reiciendis debitis eaque iusto soluta nam eos, pariatur quos expedita rerum iure qui hic minus 
+            laboriosam cumque. Dolor, qui!
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet saepe, mollitia,
+            reiciendis debitis eaque iusto soluta nam eos, pariatur quos expedita rerum iure qui hic minus 
+            laboriosam cumque. Dolor, qui!
+            <img src="../../fff/CDCL8013.JPG" alt="">
+        </P>
+    </section>
+    <section class="ab">
+        <h2>absolute</h2>
+        <P>
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet saepe, mollitia,
+            reiciendis debitis eaque iusto soluta nam eos, pariatur quos expedita rerum iure qui hic minus 
+            laboriosam cumque. Dolor, qui!
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet saepe, mollitia,
+            reiciendis debitis eaque iusto soluta nam eos, pariatur quos expedita rerum iure qui hic minus 
+            laboriosam cumque. Dolor, qui!
+            <img src="../../fff/CDCL8013.JPG" alt="">
+        </P>
+    </section>
+    <main class="ff">
+        <h2>fixed</h2>
+        <p>화면기준이야</p>
+    </main>
+    
+    
+    
+</body>
+</html>
