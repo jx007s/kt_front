@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09_arr_func</title>
+</head>
+<body>
+    <h1>09_arr_func</h1>
+    <script>
+        let arr1 = [11,22,33,44,55,66]
+            //       0  1  2 3  4  5
+        console.log(`arr1 : ${arr1}`)
+
+        arr1[4] = 5432  // 대입
+        console.log(`대입[4] : ${arr1}`)
+
+        arr1[6] = 789   //추가
+        console.log(`추가[6] : ${arr1}`)
+        arr1[9] = 1199  // 11,22,33,44,55,66,789,,,1199 (7,8번째 원소없음)
+        console.log(`추가[9] : ${arr1}`)
+
+        arr1.push(2000) //마지막에 추가
+        console.log(`push : ${arr1}`)
+        // arr1.push(3000) //마지막에 추가
+        // console.log(`push : ${arr1}`)
+        // arr1.push(1357) //마지막에 추가
+        // console.log(`push : ${arr1}`)
+        // arr1.push(4346) //마지막에 추가
+        // console.log(`push : ${arr1}`)
+        // arr1.push(999) //마지막에 추가
+        // console.log(`push : ${arr1}`)
+
+        arr1.unshift(9999) // 맨앞에 추가
+        console.log(`unshift : ${arr1}`)
+
+        //제거
+        delete arr1[2]  //값만 제거되고 원소 위치는 남는다
+        console.log(`delete : ${arr1}`)
+        // 9999,11,,33,44,5432,66,789,,,1199,2000
+
+        let rr = arr1.pop() //마지막 제거 및 리턴
+        console.log(`pop : ${arr1}`)
+        console.log(`rr : ${rr}`)
+
+        rr = arr1.shift() //0번째 제거 및 리턴
+        console.log(`shift : ${arr1}`)
+        console.log(`rr : ${rr}`)
+
+        let arr2 = arr1.slice(2,6)// 추출 : 2->(6-1)
+        console.log(`arr1 : ${arr1}`)
+        console.log(`slice(2,6) : ${arr2}`)
+
+        let arr3 = ["폴리","로이","엠버"]
+        rr = arr2 + arr3    //배열을 문자열로변환하여 결합
+        console.log(`arr2+arr3 : ${rr}`)//33,44,5432,66폴리,로이,엠버
+        console.log(`rr[0] : ${rr[0]}`)
+        let arr4 = arr2.concat(arr3)
+        console.log(`concat() : ${arr4}`)//33,44,5432,66,폴리,로이,엠버
+        console.log(`arr4[0] : ${arr4[0]}`)
+        console.log(`arr4[5] : ${arr4[5]}`)
+
+        //10_arr_even.html 87,91,45,36,41,29,61,8,4,93,14  숫자들 중 짝수들의 배열을 구하세요
+    </script>
+</body>
+</html>
