@@ -9,6 +9,7 @@
     <h1>04_even</h1>
     <script>
         let tot = 0
+        // 신뢰도 ^, 성능 V
         for (let i = 101; i <=200; i++) {
             if(i%2==0){
                 tot += i
@@ -20,6 +21,7 @@
         console.log(`------------------------`)
 
         tot = 0
+        // 신뢰도 V, 성능 ^
         for (let i = 102; i <=200; i+=2) {
             tot += i
             console.log(i+","+tot) 
@@ -27,6 +29,7 @@
         console.log(`합계 : ${tot}`)
         console.log(`------------------------`)
         tot = 0
+        // 신뢰도 ^, 성능 -
         for (let i = 101; i <=200; i+=2) {
             i += i % 2
             tot += i

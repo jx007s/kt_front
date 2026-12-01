@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08_arr</title>
+</head>
+<body>
+    <h1>08_arr</h1>
+    <script>
+
+        // 배열변수 선언 = 배열생성
+        let arr1 = ['상어','호랑이','악어','독수리','상어','고릴라','악어']
+        console.log(`arr1 : ${arr1}`)
+        console.log(`arr1[0] : ${arr1[0]}`) //배열원소호출
+        console.log(`arr1[1] : ${arr1[1]}`)
+        console.log(`arr1[2] : ${arr1[2]}`)
+        console.log(`arr1[3] : ${arr1[3]}`)
+        console.log(`arr1[4] : ${arr1[4]}`)
+        console.log(`arr1[5] : ${arr1[5]}`)
+        console.log(`arr1[6] : ${arr1[6]}`)
+        console.log(`arr1[7] : ${arr1[7]}`)  // undefined
+
+        console.log(`arr1.length : ${arr1.length}`)//원소갯수
+
+        for (let i = 0; i < arr1.length; i++) {
+            //console.log(i)
+            console.log(`arr1[${i}] : ${arr1[i]}`) 
+        }
+        console.log("for~in-------------")
+        for (let i in arr1) { // for (let i = 0; i < arr1.length; i++) 의 축약형
+            // i : index 호출
+            //console.log(i) 
+            console.log(`arr1[${i}] : ${arr1[i]}`) 
+        }
+        console.log("for~in2-------------")
+        for (let i in arr1) {
+            let v = arr1[i]
+            console.log(v) 
+        }
+
+        console.log("for~of-------------")
+        
+        for (let v of arr1) { // v : index 없이 원소만 호출
+            console.log(v)
+        }
+
+
+        //87,91,45,36,41,29,61,8,4,93,14  숫자들 중 짝수들의 합을 구하세요
+
+        let arr2 = [87,91,45,36,41,29,61,8,4,93,14]
+
+        let tot = 0
+        for (const v of arr2) {
+            if(v%2==0){
+                tot += v
+                console.log(`${v} : ${tot}`)
+            }   
+        }
+
+        console.log(`합계 : ${tot}`)
+    </script>
+</body>
+</html>

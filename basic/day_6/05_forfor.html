@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05_forfor</title>
+</head>
+<body>
+    <h1>05_forfor</h1>
+    <script>
+        for (let h = 1; h <=12; h++) {
+            console.log(`[[[${h}시]]]`)
+
+            for (let m = 0; m < 60; m++) {
+                console.log(`${h} : ${m}`)
+            }
+
+            //console.log(`${h} : ${m}`)
+        }
+
+        console.log("break--------------------")
+        for (let i = 0; i < 5; i++) {
+            console.log(`break 시작 ${i}`)
+            if(i==3){
+                break       // 중간 탈출
+            }
+            console.log(`break 끝 ${i}`)
+        }
+        console.log("break  종료--------------------")
+        for (let i = 0; i < 5; i++) {
+            console.log(`continue 시작 ${i}`)
+            if(i==3){
+                continue    // 이하 구문을 실행하지 않고 반복문 위로 이동 
+            }
+            console.log(`continue 끝 ${i}`)
+        }
+        console.log("continue  종료--------------------")
+        
+
+    </script>
+</body>
+</html>

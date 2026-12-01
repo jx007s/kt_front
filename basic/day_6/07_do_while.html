@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07_do_while</title>
+</head>
+<body>
+    <h1>07_do_while</h1>
+    <script>
+        let i = 10
+        while(i<5){
+            console.log(`while 실행 ${i}`)
+            i++
+        }
+        console.log(`while 종료 -------- ${i}`)
+
+        i = 10  
+        do{  // 조건에 맞지 않아도 최초1회 실행
+            console.log(`do~while 실행 ${i}`)
+            i++
+        }while(i<5)
+        console.log(`do~while 종료 -------- ${i}`)
+
+    </script>
+</body>
+</html>

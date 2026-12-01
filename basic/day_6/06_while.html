@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06_while</title>
+</head>
+<body>
+    <h1>06_while</h1>
+    <script>
+
+        let i = 0       //초기값
+        while(i < 5){    //조건
+            console.log(`while실행 ${i}`)
+            i++         //증감
+        }        
+        console.log(`while 종료 ${i}---------`)
+
+        /*
+        let ret = prompt("1더하기 1은?")//입력대화상자
+        // 숫자를 입력하여도 문자열로 리턴
+        // ret = "2"
+        let ret2 = eval(ret) // eval() 문자열 내용을 수식으로 연산
+        console.log(`ret : ${ret+10}`)
+        console.log(`ret2 : ${ret2+10}`)
+        */
+
+        let tot = 0
+        while(true){
+            let rr = prompt("숫자입력, x입력시 종료")
+            if(rr=="x"){
+               break 
+            }
+            console.log(rr)
+            tot += eval(rr)
+        }
+        console.log(`합계 : ${tot}`)
+    </script>
+</body>
+</html>
