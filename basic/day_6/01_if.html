@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01_if</title>
+</head>
+<body>
+    <h1>01_if</h1>
+    <script>
+        if(false){
+            console.log("if 참이지롱 ------")
+        }
+        console.log("if 종료 ------ 1")
+        if(false){ //종속구간 시작
+            console.log("if 참이지롱 2")
+            console.log("if 참이지롱 2")
+            console.log("if 참이지롱 2")
+        }       //종속구간 끝
+        console.log("if 종료 ------ 2")
+
+        if(false) // {} 없을 경우 1개의 종속구문 필수
+            console.log("if 참이지롱 3")    // 실행구문 1개만 종속구문
+
+        console.log("if 참이지롱 3")    //if문과 관계없음
+        console.log("if 참이지롱 3")
+        
+        console.log("if 종료 ------ 3")
+
+        //if(false)  종속구문 없어서 에러
+
+        if(false) {}
+
+        if(true){
+            console.log("if 시작----- 4")
+            a = 10      // 전역변수 - 어디서든 호출 가능   
+            var b = 20  // 지역 변수 - 함수를 빠져나가면 소멸
+            let c = 30  // 블록변수 -if 구간을 빠져나가면 소멸
+            const d = 40    //상수  -if 구간을 빠져나가면 소멸
+                            //상수 - 초기화 이후 변경불가
+            a = 100
+            b = 200
+            c = 300
+            //d = 400  대입불가
+            console.log(a)
+            console.log(b)
+            console.log(c)
+            console.log(d)
+            console.log("if 긑----- 4")
+        }
+        console.log(a)
+        console.log(b)
+        //console.log(c)  소멸되어서 호출 불가
+        //console.log(d)
+    </script>
+</body>
+</html>
