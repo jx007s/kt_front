@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04_even.html</title>
+</head>
+<body>
+    <h1>04_even</h1>
+    <script>
+        let tot = 0
+        for (let i = 101; i <=200; i++) {
+            if(i%2==0){
+                tot += i
+                console.log(i+","+tot)
+            } 
+        }
+        //console.log("합계 : "+tot)
+        console.log(`합계 : ${tot}`)
+        console.log(`------------------------`)
+
+        tot = 0
+        for (let i = 102; i <=200; i+=2) {
+            tot += i
+            console.log(i+","+tot) 
+        }
+        console.log(`합계 : ${tot}`)
+        console.log(`------------------------`)
+        tot = 0
+        for (let i = 101; i <=200; i+=2) {
+            i += i % 2
+            tot += i
+            console.log(i+","+tot) 
+        }
+        console.log(`합계 : ${tot}`)
+        console.log(`------------------------`)
+
+    </script>
+</body>
+</html>

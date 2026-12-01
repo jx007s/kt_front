@@ -24,18 +24,22 @@
 
         }
         console.log("switch 종료 --------- 1")
-        switch(20){    
+        switch(1234){    
             case 30:
                 console.log("30 이지롱")
                 break   // 제어문 탈출
             case 20:    // 처음 나타나는 동일한 값 으로 이동
                 console.log("20 이지롱 1")
                 break
+            case 50:
             case 40:
-                console.log("40 이지롱")
+                console.log("40,50 이지롱")
                 break
             case 15:
                 console.log("15 이지롱")
+                break
+            case 100,200:   // 에러는 나지 않으나 100 으로 이동불가
+                console.log("100,200 이지롱")
                 break
             case 20:    // 에러는 나지 않음
                 console.log("20 이지롱 2")
@@ -43,11 +47,41 @@
             case 30:
                 console.log("30 이지롱 2")
                 break
-
+            default:   // else 역할
+                console.log("기본값 이지롱")
         }
         console.log("switch 종료 --------- 2")
-        
+
+        //직급별 월급을 계산 하세요
+        //부장 : 50%, 과장 : 30%, 대리 : 20%, 사원:10%
+        //월급 :  기본급 + 기본급*보너스
+        //직급과 기본급은 입력받아 처리
+
+        const basic = 400, pos = "계약직"
+
+        let bonus = 0
+
+        switch(pos){
+            case "부장":
+                bonus = 0.5
+                break
+            case "과장":
+                bonus = 0.3
+                break
+            case "대리":
+                bonus = 0.2
+                break
+            case "사원":
+                bonus = 0.1
+                break
+            default:
+                bonus = 0
             
+        }
+
+
+        let money = basic + basic * bonus
+        console.log(money)    
     </script>
 </body>
 </html>
