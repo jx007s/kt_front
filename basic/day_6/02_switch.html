@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02_switch</title>
+</head>
+<body>
+    <h1>02_switch</h1>
+    <script>
+        switch(20){    // {} 필수
+            case 30:
+                console.log("30 이지롱")
+            case 20:
+                console.log("20 이지롱 1")
+            case 40:
+                console.log("40 이지롱")
+            case 15:
+                console.log("15 이지롱")
+            case 20:
+                console.log("20 이지롱 2")
+            case 30:
+                console.log("30 이지롱 2")
+
+        }
+        console.log("switch 종료 --------- 1")
+        switch(20){    
+            case 30:
+                console.log("30 이지롱")
+                break   // 제어문 탈출
+            case 20:    // 처음 나타나는 동일한 값 으로 이동
+                console.log("20 이지롱 1")
+                break
+            case 40:
+                console.log("40 이지롱")
+                break
+            case 15:
+                console.log("15 이지롱")
+                break
+            case 20:    // 에러는 나지 않음
+                console.log("20 이지롱 2")
+                break
+            case 30:
+                console.log("30 이지롱 2")
+                break
+
+        }
+        console.log("switch 종료 --------- 2")
+        
+            
+    </script>
+</body>
+</html>
