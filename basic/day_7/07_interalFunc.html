@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07_interalFunc</title>
+</head>
+<body>
+    <h1>07_interalFunc</h1>
+    <script>
+        console.log(new Date())
+        let dd = new Date(2015,9-1,17,200,25,36)
+        console.log(dd)
+        console.log(dd.getFullYear())
+        console.log(dd.getMonth()+1)
+        console.log(dd.getDate())
+        console.log(dd.getDay())
+        // 0(일) ~6(토)
+        console.log(dd.getHours())
+        console.log(dd.getMinutes())
+        console.log(dd.getSeconds())
+        let tt = dd.getTime()//타임스탬프 1970-1-1 0:0:0.000 기준 1/1000초씩증가
+        console.log(tt)
+        console.log(tt/1000/60/60/24/365+1970)
+        dd.setTime(0)
+        console.log(dd)
+        function aaa(){
+            document.write("aaa 실행")
+        }
+        //aaa()
+
+        //setTimeout(aaa, 2000)   //2초뒤에 실행
+
+        var i = 0
+        function bbb(){
+            document.write(`bbb 실행 ${i} <br/>`)
+            i++
+        }
+        // bbb()
+        // bbb()
+        // bbb()
+        // bbb()
+
+        var rr = setInterval(bbb,1000)  //1초마다 실행
+
+        function bbbStop(){
+            clearInterval(rr) // setInterval 제거
+        }
+
+        setTimeout(bbbStop, 5000)// 5초뒤 bbbStop 실행 -> setInterval 제거
+    </script>
+</body>
+</html>

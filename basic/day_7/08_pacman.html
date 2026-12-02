@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08_pacman</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        main{
+            width: 600px;
+            height: 500px;
+            border: 2px solid #888;
+            position: relative;
+            margin: 0 auto;
+        }
+        #me{
+            width: 100px;
+            height: 100px;
+            background-color: #ff0;
+            position: absolute;
+        }
+
+        #enemy{
+            width: 100px;
+            height: 100px;
+            background-color: #f00;
+            position: absolute;
+        }
+    </style>
+    <script>
+        var me, enemy
+        window.onload=function(){
+            me = document.querySelector("#me")
+            me.xx = 300 //초기값
+            me.yy = 150
+            me.style.left=me.xx+"px"
+            me.style.top=me.yy+"px"
+
+            enemy = document.querySelector("#enemy")
+            enemy.xx = 50 //초기값
+            enemy.yy = 250
+
+            //기본 거리 및 방향
+            enemy.dx = 3
+            enemy.dy = 3
+            enemy.style.left=enemy.xx+"px"
+            enemy.style.top=enemy.yy+"px"
+
+            //timer()
+            setInterval(timer,30)
+        }
+        function timer(){
+
+            if(enemy.yy+100 > 500 || enemy.yy < 0){ 
+                enemy.dy *= -1
+            }
+            if(enemy.xx+100 > 600 || enemy.xx < 0){ 
+                enemy.dx *= -1
+            }
+
+            enemy.xx += enemy.dx
+            enemy.yy += enemy.dy
+
+            enemy.style.left=enemy.xx+"px"
+            enemy.style.top=enemy.yy+"px"
+        }
+
+        window.onkeydown=function(e){
+            //console.log(`onkeydown ${e.keyCode}`)
+
+            switch(e.keyCode){
+                case 39:
+                    me.xx += 5
+                    break
+                case 37:
+                    me.xx -= 5
+                    break
+                case 38:
+                    me.yy -= 5
+                    break
+                case 40:
+                    me.yy += 5
+                    break
+            }
+
+            if(me.xx < 0){  me.xx = 0  }
+            if(me.xx+100 > 600){  me.xx = 600-100  }
+            if(me.yy < 0){  me.yy = 0  }
+            if(me.yy+100 > 500){  me.yy = 500-100  }
+            console.log(`onkeydown ${me.xx} , ${me.yy}`)
+
+            me.style.left=me.xx+"px"
+            me.style.top=me.yy+"px"
+        }
+    </script>
+</head>
+<body>
+    <h1>08_pacman</h1>
+    <main>
+
+
+        <div id="me"></div>
+        <div id="enemy"></div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06_event</title>
+    <style>
+        section{
+            width: 600PX;
+            height: 400px;
+            background-color: #ff0;
+        }
+        section > div{
+            width: 100PX;
+            height: 70px;
+            margin: 5px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            float: left;
+        }
+        section > div > img{
+            width: 100PX;
+            height: 70px;
+        }
+
+        footer{
+            width: 200PX;
+            height: 150px;
+            overflow: auto;
+        }
+    </style>
+    <script>
+        window.onload=()=>{
+
+            // 2. 이벤트리스너방식 (JAVA  GUI 방식과 유사)
+            let dd = document.querySelector("section > div:nth-of-type(2)")
+            // dd.addEventListener('click', function(){
+            //     alert("눌렀음용?2")
+            // })
+            // 고차함수 : 함수의 매개변수로 함수를 사용
+            // 호출하는 함수 의 매개변수로 사용되는 함수(고차함수)
+            // 고차함수는 호출함수의 매개변수 형태가 지정되어 있다
+
+            dd.addEventListener('click', (aa,bb,cc,dd,ee)=>{
+              alert("눌렀음용?22")
+            })
+
+            //dd.addEventListener(이벤트종류문자열, 고차함수 )
+
+            dd = document.querySelector("section > div:nth-of-type(3)")
+
+            //3. DOM 이벤트 핸들러 방식(가장 많이 사용)
+            /*dd.onclick=function(){
+                alert("눌렀음용?3")
+            }
+
+            dd.onclick=()=>{
+                alert("눌렀음용?333")
+            }*/
+
+            document.querySelector("section > div:nth-of-type(3)").onclick=()=>{
+                alert("눌렀음용?33333333")
+            }
+            document.querySelector("section > div:nth-of-type(4)")
+            .onmouseover=(e)=>{
+                // e 에게 마우스오버의 정보를 전달
+                console.log(`onmouseover :${e.clientX}, ${e.clientY}`)
+            }
+            document.querySelector("section > div:nth-of-type(5)")
+            .onmouseout=(e)=>{
+                
+                console.log(`onmouseout :${e.clientX}, ${e.clientY}`)
+            }
+            document.querySelector("section > div:nth-of-type(6)")
+            .onmousemove=(e)=>{
+               
+                console.log(`onmousemove :${e.clientX}, ${e.clientY}`)
+            }
+            document.querySelector("section > div:nth-of-type(7)")
+            .onmouseup=(e)=>{
+               
+                console.log(`onmouseup :${e.clientX}, ${e.clientY}`)
+            }
+            document.querySelector("section > div:nth-of-type(8)")
+            .onmousedown=(e)=>{
+               
+                console.log(`onmousedown :${e.clientX}, ${e.clientY}`)
+            }
+            document.querySelector("section > div:nth-of-type(9)")
+            .onwheel=(e)=>{
+               
+                //console.log(`onwheel :${e.clientX}, ${e.clientY}`)
+                console.log(`onwheel :${e.deltaY}`)//휠방향 방향만 +,-
+            }
+            document.querySelector("input:nth-of-type(1)")
+            .onfocus=()=>{
+                console.log("focus 이지롱")//커서 들어왔을때
+            }
+            document.querySelector("input:nth-of-type(2)")
+            .onblur=()=>{
+                console.log("onblur 이지롱")//커서가 나갈때
+            }
+            document.querySelector("input:nth-of-type(3)")
+            .onkeydown=(e)=>{
+                console.log(`onkeydown 이지롱 ${e.keyCode}`)
+            }
+            document.querySelector("input:nth-of-type(4)")
+            .onkeyup=(e)=>{
+                console.log(`onkeyup 이지롱 ${e.keyCode}`)
+            }
+            document.querySelector("input:nth-of-type(5)")
+            .onkeypress=(e)=>{
+                //한글작동안함
+                console.log(`onkeypress 이지롱${e.keyCode}`)
+            }
+            document.querySelector("select:nth-of-type(1)")
+            .onchange=function(){// this : 객체 자신
+                console.log(`onchange1 ${this.value}`)
+            }
+            document.querySelector("select:nth-of-type(2)")
+            .onchange=(e)=>{// e.target : 이벤트주체 (화살표함수에서는 이벤트주체로 처리)
+                console.log(`onchange2 ${e.target.value}`)
+            }
+
+            document.querySelector("footer")
+            .onscroll=(e)=>{// e.target : 이벤트주체 (화살표함수에서는 이벤트주체로 처리)
+                console.log(`onscroll ${e.target.scrollTop}, ${e.target.scrollLeft} ,  ${e.target.scrollHeight}, ${e.target.scrollWidth}`)
+            }
+        }
+        window.onresize=function(e){
+            console.log(`onresize ${e.target.innerHeight}, ${e.target.innerWidth}`)
+        }
+    </script>
+</head>
+<body>
+    <h1>06_event</h1>
+    <section>
+        <!--1 태그에 직접입력 onclick="alert('눌렀음용?')" -->
+    <div><img src="../../fff/CDCL8013.JPG" alt="" onclick="alert('눌렀음용?')"></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    <div><img src="../../fff/CDCL8013.JPG" alt=""></div>
+    </section>
+    <main>
+        <input type="text">
+        <input type="text">
+        <input type="text">
+        <input type="text">
+        <input type="text">
+        <select name="" id="">
+            <option >로드킹</option>
+            <option >팻보이</option>
+            <option >트리플알</option>
+            <option >어드방</option>
+            <option >하야부사</option>
+        </select>
+
+        <select name="" id="">
+            <option >수퍼맨</option>
+            <option >배트맨</option>
+            <option >아이언맨</option>
+            <option >마트맨</option>
+        </select>
+    </main>
+    <footer>
+        <img src="../../fff/CDCL8013.JPG" alt="">
+    </footer>
+</body>
+</html>
