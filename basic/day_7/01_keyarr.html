@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01_keyarr</title>
+</head>
+<body>
+    <h1>01_keyarr</h1>
+    <script>
+        let arr1 = [20,40,60,80]
+
+        // key배열선언 = 생성
+        //{키1:값1, 키2:값2...}
+        //키 중복 불가 -> 중복시 대입처리
+        // 값 중복가능
+        // 키 순서 없음
+        let arr2 = {
+            // 키가 문자열인 경우 "",'' 생략가능
+            "사자":"포유류",악어:"파충류",'상어':'어류',
+            '오타니':'이도류','사자':'팔자','도마뱀':'파충류',
+            25:'이십오'
+        }
+
+        console.log(`arr1 : ${arr1}`)
+        console.log(`arr2 : ${arr2}`)
+        console.log(arr2)
+        console.log(`arr1[0] : ${arr1[0]}`)
+        //console.log(`arr2[0] : ${arr2[0]}`)
+        console.log(`arr2[25] : ${arr2[25]}`)
+        console.log(`arr2['사자'] : ${arr2['사자']}`)
+        console.log(`arr1.length : ${arr1.length}`)
+        for (const k in arr2) {
+            console.log(`${k} : ${arr2[k]}`)
+        }
+        console.log("-----------------")
+        arr2['악어'] = '가방'   //대입
+        arr2['독수리'] = '조류'   //추가
+        delete arr2['상어']     //삭제 - key를 이용하여 삭제
+        console.log(arr2)
+        // key 존재유무
+        console.log(`'사자' in arr2 : ${'사자' in arr2}`)
+        console.log(`'호랑이' in arr2 : ${'호랑이' in arr2}`)
+
+        //추출
+        let kks = Object.keys(arr2) // key -> index배열
+        console.log(`Object.keys(arr2) : ${kks}`)
+        console.log(`kks.length : ${kks.length}`) //원소갯수
+        console.log(`Object.keys(arr2).length : ${Object.keys(arr2).length}`)
+        let vvs = Object.values(arr2) // value -> index배열
+        console.log(`Object.values(arr2) : ${vvs}`)
+
+        //원소표기
+        console.log(`arr2['사자'] : ${arr2['사자']}`)
+        //console.log(`arr2[사자] : ${arr2[사자]}`)  // 사자 : 변수, 명령어 판단
+        let me = '사자'
+        console.log(`arr2[me] : ${arr2[me]}`)   //변수가능
+        console.log(`arr2.사자 : ${arr2.사자}`)
+        //console.log(`arr2.'사자' : ${arr2.'사자'}`)  . => 하위속성(문자열로 처리불가)
+        console.log(`arr2.me : ${arr2.me}`) // me : 변수 X,  하위속성 O
+
+        let arr3 = {0:'짜장면',1:'짬뽕',2:'탕수육',3:'유산슬'}
+        let arr4 = ['짜장면','짬뽕','탕수육','유산슬']
+        delete arr3[2]
+        delete arr4[2]
+        console.log(arr3)
+        console.log(`arr4 : ${arr4}`)
+    </script>
+</body>
+</html>

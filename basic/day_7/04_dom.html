@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04_dom</title>
+    <script>
+        // 페이지 로드 후에 실행
+        // 함수의 재정의 window.onload 함수를 이하 형태로 변경
+        window.onload = function(){
+
+            function congo(msg){
+                let cons = document.getElementById("cons")
+                cons.innerHTML += msg+"<br/>"
+            }
+
+            congo("아기상어")
+
+            // id : b0 객체 1개
+            let rr = document.getElementById("b0")
+            
+            //console.log(rr)
+            // innerHTML : 요소의 텍스트노드
+            // 텍스트노드 <div>bbb0</div> : bbb0 
+            //console.log(`getElementById.innerHTML : ${rr.innerHTML}`)
+            congo(`getElementById.innerHTML : ${rr.innerHTML}`)
+
+            // class : bbb 인 배열
+            rr = document.getElementsByClassName("bbb")
+            //console.log(rr)
+            //console.log(rr[1].innerHTML)
+            congo(`getElementsByClassName[1].innerHTML : ${rr[1].innerHTML}`)
+
+            // 1개
+            rr = document.querySelector("#a1")
+            congo(`selector-#a1.innerHTML : ${rr.innerHTML}`)
+
+            // 배열
+            rr = document.querySelectorAll("#a1")
+            //console.log(rr)
+            congo(`selectorAll #a1[1].innerHTML : ${rr[1].innerHTML}`)
+
+            rr = document.querySelector(".aaa > div:nth-child(2)")
+            congo(`.aaa > div:nth-child(2) : ${rr.innerHTML}`)
+
+            rr = document.querySelectorAll("span")[0]
+            congo(`span[0].innerHTML : ${rr.innerHTML}`)
+            //속성호출
+            congo(`span[0].getAttribute('zz-data') : ${rr.getAttribute('zz-data')}`)
+            //속성변경
+            rr.setAttribute('zz-data','5678')
+
+            document.querySelector(".aaa > div:nth-of-type(3)").setAttribute('class','ccc')
+
+            //속성제거
+            document.querySelector("#b0").removeAttribute("class")
+
+
+            // 스타일지정
+            document.querySelector("#b0").style.backgroundColor="#0ff"
+
+            let b0 = document.querySelector("#b0")
+
+            //클래스목록(배열)
+            console.log(b0.classList)
+            
+            // 클래스추가
+            b0.classList.add("ddd")
+            b0.classList.add("eee")
+            b0.classList.add("fff")
+
+            console.log(b0.classList)
+
+            b0.classList.remove("eee")
+
+            //새로운 div 요소 생성(아직 추가 안함)
+            let newDiv = document.createElement("div")
+            newDiv.innerHTML = "appendDIV"
+
+            //생성한 div 자식 요소로 맨 밑에 추가
+            b0.append(newDiv)
+
+            newDiv = document.createElement("div")
+            newDiv.innerHTML = "prependDIV"
+
+            //생성한 div 자식 요소로 맨 위에 추가
+            b0.prepend(newDiv)
+
+            newDiv = document.createElement("div")
+            newDiv.innerHTML = "beforeDIV"
+
+            //생성한 div를 현재 요소 바깥 위에 추가
+            b0.before(newDiv)
+
+            newDiv = document.createElement("div")
+            newDiv.innerHTML = "afterDIV"
+
+            //생성한 div를 현재 요소 바깥 밑에 추가
+            b0.after(newDiv)
+
+        }
+    </script>
+
+    <style>
+        #cons{
+            border: 1px solid #888;
+            margin: 20px;
+            padding: 5px;
+        }
+        .bbb{
+            background-color: #ff0;
+        }
+        .ccc{
+            background-color: #f0f;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>04_dom</h1>
+    <div class="aaa">
+        aaa 이지롱
+        <div class="bbb" id="b0">bbb0</div>
+        <div qwer="11" id="a1">qwer11</div>
+        <div qwer="11" id="a1" class="bbb">qwer11 bbb</div>
+        <span zz-data="1234">span0</span>
+        <span>span1</span>
+    </div>
+
+    <div id="cons"></div>
+    
+</body>
+</html>

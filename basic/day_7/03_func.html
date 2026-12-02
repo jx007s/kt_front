@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03_func</title>
+</head>
+<body>
+    <h1>03_func</h1>
+    <script>
+        /*함수 정의
+        함수명 : fn_1
+        매개변수 : aa,bb
+        리턴값 : 100
+        */
+        function fn_1(aa,bb){   // 매개변수 O, 리턴 O
+            console.log(`fn_1 실행 1 ${aa} , ${bb}`)
+
+            return 100 *aa
+        }
+
+        function fn_2(aa,bb, cc){   // 매개변수 O, 리턴 X
+            console.log(`fn_2 실행 ${aa} , ${bb}, ${cc}`)
+        }
+
+        function fn_3(){   // 매개변수 X, 리턴 O
+            console.log(`fn_3 실행`)
+            return 1234
+        }
+
+        function fn_4(){   // 매개변수 X, 리턴 X
+            console.log(`fn_4 실행`)
+        }
+        console.log("메인실행 1")
+        let rr = fn_1(10,"아기상어") //함수호출
+        console.log(`메인실행 2 ${rr}`)
+        rr = fn_1(20,"엄마상어")    //함수호출
+        console.log(`메인실행 3 ${rr}`)
+        rr = fn_1(30,"아빠상어")    //함수호출
+        console.log(`메인실행 4 ${rr}`)
+        rr = fn_1()
+        console.log(`메인실행 5 ${rr}`)
+        rr = fn_2(12,34,56)     //리턴없음
+        console.log(`메인실행 6 ${rr}`)
+        rr = fn_3(12,34,56)     //매개변수 의미없음
+        console.log(`메인실행 7 ${rr}`)
+        rr = fn_4(12,34,56)     //리턴,매개변수 의미없음
+        console.log(`메인실행 8 ${rr}`)
+        
+        function fn_5(){
+            console.log(`fn_5 실행 1`)
+            return 11   // 함수탈출 및 반환값 
+            // 이하구문 실행하지 않고 호출 한 위치로 복귀
+            console.log(`fn_5 실행 2`)
+            return 22
+            console.log(`fn_5 실행 3`)
+            return 33
+        }
+        function fn_6(){
+            console.log(`fn_6 실행`)
+            return 123, 456, 789 // 789만 리턴
+            // 리턴값은 1개 or 없음
+        }
+        rr = fn_5()    
+        console.log(`메인실행 9 : ${rr}`)
+        rr = fn_6()    
+        console.log(`메인실행 10 : ${rr}`)
+
+        let mm = 1000       //함수정의를 포함하는 영역에서의 블록함수
+                            //함수내에서 접근가능
+        function fn_7(aa,bb,cc){
+
+            console.log(`fn_7 실행 1 ${aa},${bb}, ${cc}, ${mm}`)
+            //let aa = 1111  매개변수와 중첩시 에러
+            // 매개변수는 let 
+            //   const, let < var < 전역 
+            if(true){
+                var bb = 2222  // 함수내 지역변수 
+                let dd = 4444
+                var ee = 5555
+                ff = 6666       // 전역변수 - 선언 이후 모든 영역에서 접근가능
+                console.log(`fn_7 실행 if ${aa},${bb}, ${cc},${dd},${ee}, ${ff},${mm}`)
+                // if문 종결 - dd 소멸,  bb 와 ee 함수 리턴 이전 소멸
+            }
+            
+            // dd접근불가, bb,ee 접근가능
+            //console.log(`fn_7 실행 2 ${aa},${bb}, ${cc},${dd},${ee}, ${ff}, ${mm}`)
+            console.log(`fn_7 실행 2 ${aa},${bb}, ${cc}, ${ee}, ${ff}, ${mm}`)
+            
+            console.log(`fn_7 실행 3`)
+            return 33
+        }
+
+        rr = fn_7(10,20,30)    
+        //console.log(`메인실행 11 : ${ ee}`) 함수내 지역변수 var ee 접근불가
+        console.log(`메인실행 11 : ${rr}, ${ff}`)// ff는 전역변수
+
+        // 함수는 객체이다
+        //function fn_8(){}
+
+        let fn_8 = function (aa,bb){   
+            console.log(`fn_8 실행 ${aa} , ${bb}`)
+            return 5678
+        }
+
+        let fn_9 = fn_8     // 함수를 변수 형태로 대입
+
+        let fn_10 = fn_1
+
+        rr = fn_8(10,20)    
+        console.log(`메인실행 12 : ${rr}`)
+
+        rr = fn_9(30,40)    
+        console.log(`메인실행 13 : ${rr}`)
+
+        rr = fn_10(50,60)    
+        console.log(`메인실행 14 : ${rr}`)
+
+    </script>
+</body>
+</html>

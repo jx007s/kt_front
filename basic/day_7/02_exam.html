@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02_exam</title>
+    <style>
+        .g1{ background-color: #f00; }
+        .g2{ background-color: #fa0; }
+        .g3{ background-color: #ff0; }
+        .g4{ background-color: #0f0; }
+        .g5{ background-color: #00f; }
+    </style>
+    <script>
+        let pname = "장동건"
+        let kor = 88, eng = 97, mat = 92
+        let tot = kor + eng + mat
+        let avg = tot / 3
+        let grade = avg >= 90 ? "수" :
+                    avg >= 80 ? "우" :
+                    avg >= 70 ? "미" :
+                    avg >= 60 ? "양" :
+                                "가"
+        let gCla =  {수:"g1","우":"g2","미":"g3","양":"g4","가":"g5"}
+        
+        
+        
+    </script>
+</head>
+<body>
+    <h1>02_exam</h1>
+    <table border=''>
+        <tr>
+            <td>이름</td>
+            <td><script>document.write(pname)</script></td>
+        </tr>
+        <tr>
+            <td>국어</td>
+            <td><script>document.write(kor)</script></td>
+        </tr>
+        <tr>
+            <td>영어</td>
+            <td><script>document.write(eng)</script></td>
+        </tr>
+        <tr>
+            <td>수학</td>
+            <td><script>document.write(mat)</script></td>
+        </tr>
+        <tr>
+            <td>총점</td>
+            <td><script>document.write(tot)</script></td>
+        </tr>
+        <tr>
+            <td>평균</td>
+            <td><script>document.write(avg)</script></td>
+        </tr>
+        <tr>
+            <td>등급</td>
+           <script>document.write('<td class="'+gCla[grade]+'">'+grade+'</td>')</script>
+        </tr>
+    </table>
+</body>
+</html>
