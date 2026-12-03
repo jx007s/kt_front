@@ -1,0 +1,14 @@
+@import "bb.css"; 
+/*
+css 파일에서 css파일 import
+파일위치는 현재 css 파일 위치를 기준으로 한다
+*/
+
+main{
+    width: 600px;
+    height: 500px;
+    border: 2px solid #888;
+    position: relative;
+    margin: 0 auto;
+}
+
