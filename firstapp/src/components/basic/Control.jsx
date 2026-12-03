@@ -17,6 +17,24 @@ function Control(){
     switch 를 이용하여 워크샵장소 출력
     인사부-강, 영업부-산, 두부-콩밭, 부부-안방
     */
+   let buseo = "영업부"
+   let ws = <div>{buseo} : 회사</div>
+    switch (buseo) {
+        case "인사부":
+            ws = <div>{buseo} : 강</div>
+            break;
+    
+        case "영업부":
+            ws = <div>{buseo} : 산</div>
+            break;
+
+        case "두부":
+            ws = <div>{buseo} : 콩밭</div>
+            break;
+        case "부부":
+            ws = <div>{buseo} : 안방</div>
+            break;
+    }
 
     return(
         <>
@@ -33,7 +51,7 @@ function Control(){
             {!b && <div>짬뽕</div>}
             {c}
             {d}
-            {/* 영업부 : 산 */}
+            {ws}
         </>
     )
 }
