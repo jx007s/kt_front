@@ -15,18 +15,24 @@ function Diary(){
 
     console.log(lastDate)
 
-    let dates = []
-
+    
+    let days = []
     for(let t of "일월화수목금토"){//문자열은 배열 ["일","월","화","수","목","금","토"]
         //console.log(t)
-        dates.push(<div>{t}</div>)
+        days.push(<div>{t}</div>)
     }
 
+    let dates = []
     for (let i = 0; i < firstDay; i++) {
         dates.push(<div></div>)  
     }
     for (let i = 1; i <=lastDate; i++) {
-        dates.push(<div style={{backgroundColor:'#f00'}}>{i}</div>)  
+        let cc = '#fff'
+        if(now==i){
+            cc="#ff0"
+        }
+        //dates.push(<div style={{backgroundColor:cc}}>{i}</div>)  
+        dates.push(<div >{i}</div>)  
     }
 
     return(
@@ -34,6 +40,7 @@ function Diary(){
             <h1>달력</h1>
             <main>
                 <h2>{toTitle}</h2>
+                <div>{days}</div>
                 <article>{dates}</article>
             </main>
         </>

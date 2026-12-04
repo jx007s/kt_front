@@ -1,9 +1,9 @@
-article{
+article {
     width: 250px;
     height: 240px;
 }
 
-article > div{
+main > article > div, main > div > div{
     float: left;
     width: 30px;
     height: 30px;
@@ -12,4 +12,18 @@ article > div{
     box-sizing: border-box;
     padding: 2px;
     text-align: center;
+}
+ main > div > div:first-of-type{
+    background-color: #f00;
+    color: #fff;
+ }
+ main > div > div:last-of-type{
+    background-color: #00f;
+    color: #fff;
+ }
+main > article > div:nth-of-type(7n+1){
+    color: #f00;
+}
+main > article > div:nth-of-type(7n){
+    color: #00f;
 }
