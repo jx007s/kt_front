@@ -1,0 +1,15 @@
+article{
+    width: 250px;
+    height: 240px;
+}
+
+article > div{
+    float: left;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ccc;
+    margin: 2px;
+    box-sizing: border-box;
+    padding: 2px;
+    text-align: center;
+}
