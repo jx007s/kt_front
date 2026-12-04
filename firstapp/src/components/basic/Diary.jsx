@@ -26,7 +26,7 @@ function Diary(){
         dates.push(<div></div>)  
     }
     for (let i = 1; i <=lastDate; i++) {
-        dates.push(<div>{i}</div>)  
+        dates.push(<div style={{backgroundColor:'#f00'}}>{i}</div>)  
     }
 
     return(
