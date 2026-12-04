@@ -17,10 +17,20 @@ function Diary(){
 
     
     let days = []
-    for(let t of "일월화수목금토"){//문자열은 배열 ["일","월","화","수","목","금","토"]
+
+    //방법1
+    /*for(let t of "일월화수목금토"){//문자열은 배열 ["일","월","화","수","목","금","토"]
         //console.log(t)
         days.push(<div>{t}</div>)
-    }
+    }*/
+
+    //방법2
+    let arr2 = ["일","월","화","수","목","금","토"]
+    arr2.forEach((t,i)=>{// t:원소 , i : index
+        days.push(<div key={i}>{t}</div>)
+    })
+
+
 
     let dates = []
     for (let i = 0; i < firstDay; i++) {
@@ -28,11 +38,14 @@ function Diary(){
     }
     for (let i = 1; i <=lastDate; i++) {
         let cc = '#fff'
+        let nowCC = ''
         if(now==i){
             cc="#ff0"
+            nowCC = "now"
         }
         //dates.push(<div style={{backgroundColor:cc}}>{i}</div>)  
-        dates.push(<div >{i}</div>)  
+        // class 지정시 속성을 class 가 아닌 className 으로 지정
+        dates.push(<div className={nowCC}>{i}</div>)  
     }
 
     return(

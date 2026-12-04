@@ -27,3 +27,7 @@ main > article > div:nth-of-type(7n+1){
 main > article > div:nth-of-type(7n){
     color: #00f;
 }
+
+.now{
+    background-color: #ff0;
+}
