@@ -9,7 +9,7 @@ import Diary from './components/basic/Diary'
 import { Asdf11, Qwer11 } from './components/propgo/AAA'
 import PrMem from './components/propgo/PrMem'
 import PrMemList from './components/propgo/PrMemList'
-
+import BBB from './components/propgo/BBB'
 
 createRoot(document.getElementById('root')).render(
   <>
@@ -22,10 +22,11 @@ createRoot(document.getElementById('root')).render(
       <Diary/>
       <Asdf11/>
       <Qwer11/>
+       <PrMemList/>
     */
     }
-
-    <PrMemList/>
+    <BBB/>
+   
       
 
     

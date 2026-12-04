@@ -1,4 +1,5 @@
 import PrMem from "./PrMem";
+import ChinaFood from "./ChinaFood";
 
 function PrMemList(props) {
 
@@ -37,7 +38,7 @@ function PrMemList(props) {
             <PrMem pname={one.pname} age={one.age} marriage={one.marriage} />
             */}
             {arr.map((v, i)=> <PrMem key={i} pname={v.pname} age={v.age} marriage={v.marriage} />  )}
-
+            <ChinaFood dd={menu}/>
         </div>
     );
 }

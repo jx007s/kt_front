@@ -1,6 +1,7 @@
 // 함수매개변수 - 속성을 묶어놓은 키배열
 function PrMem(ppp){
 
+    //ppp.pname="티라노" props는 상수 : 변경불가
     //console.log(ppp)
     return (
         <>
