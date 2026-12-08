@@ -13,6 +13,8 @@ import BBB from './components/propgo/BBB'
 import UseEffectGo from './components/propgo/UseEffectGo'
 import ExamList from './components/propgo/ExamList'
 import EffectWatch from './components/propgo/EffectWatch'
+import UseMemoGo from './components/propgo/UseMemoGo'
+import NoticeGo from './components/notice/NoticeGo'
 
 createRoot(document.getElementById('root')).render(
   <>
@@ -29,11 +31,11 @@ createRoot(document.getElementById('root')).render(
       <BBB/>
       <UseEffectGo/>
       <ExamList/>
+      <EffectWatch/>
+      <UseMemoGo/>
     */
     }
-    <EffectWatch/>
-    
-      
+    <NoticeGo/>  
 
     
 
