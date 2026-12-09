@@ -56,6 +56,8 @@ function NoticeGo(props) {
     const [nowData, setNowData] = useState(arr[0])
     const [maxId, setMaxId] = useState(4)   //추가할때 사용할 id
 
+    const [viewMode, setViewMode] = useState('list')
+
     //console.log(arr)
 
     
@@ -68,6 +70,8 @@ function NoticeGo(props) {
                 setNowData(vv)
             }
         }
+
+        setViewMode('detail')
     }
 
     function updateGo(aid, upData){
@@ -112,18 +116,59 @@ function NoticeGo(props) {
         setArr(newArr)  //배열변경
         
         setMaxId(maxId+1)
+        setViewMode('list')
+    }
+
+    function deleteGo(aid){
+        //console.log(`deleteGo 실행 ${aid}`)
+        // let newArr = []
+        // for (const vv of arr) {
+        //     if(vv.aid != aid){  // 삭제하려는 aid 가 아니라면 
+        //         newArr.push(vv) // 새로운 arr에 추가
+        //     }
+        // }
+
+        // filter 조건에 맞는것만 새로운 배열로 만든다
+        // (vv)=>vv.aid != aid  이 true 것만 새로운 배열에 추가
+        let newArr = arr.filter((vv)=>vv.aid != aid)
+        setArr(newArr)
+        //console.log(newArr)
     }
 
     return (
         <>
-            <h2>공지사항 입니다</h2>
+            <h2>공지사항 입니다 {viewMode}</h2>
+            
+            {viewMode == 'write' && 
+             <>
             <NoticeWriteGo fn={insertGo}/>
+            <button onClick={()=>setViewMode('list')}>목록으로</button>
+            </>}
             {/* 함수를 props.fn 으로 보낸다(부모함수를 하위컴포넌트에 전달) */}
-            <NoticeListGo aa={arr} fn={mainIdGo}/>
+            
+            {viewMode == 'list' && 
+            <>
+            <NoticeListGo aa={arr} fn={mainIdGo} delFn={deleteGo} />
+            <button onClick={()=>setViewMode('write')}>쓰기</button>
+            </>}
 
+            {viewMode == 'detail' && 
+            <>
             <NoticeDetailGo bb={nowData} fn={updateGo}/>
+            <button onClick={()=>setViewMode('list')}>목록으로</button>
+            </>}
         </>
     );
 }
 
 export default NoticeGo;
+
+/*
+components/exam  
+
+학생정보 : 이름,국어,영어,수학,총점,평균
+
+목록,상세(수정),추가,삭제
+
+
+*/
