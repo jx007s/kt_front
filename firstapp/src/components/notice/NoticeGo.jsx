@@ -61,6 +61,11 @@ function NoticeGo(props) {
     //console.log(arr)
 
     
+    /*
+    aid를 매개변수로 받음
+    arr에서 aid가 같은 것을 찾아 nowData로 설정
+    ==> aid 에 해당하는 데이터 => nowData
+    */
     function mainIdGo(aid){
         console.log(`mainIdGo 실행 ${aid}`)
 
