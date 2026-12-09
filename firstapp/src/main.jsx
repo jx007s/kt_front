@@ -15,6 +15,11 @@ import ExamList from './components/propgo/ExamList'
 import EffectWatch from './components/propgo/EffectWatch'
 import UseMemoGo from './components/propgo/UseMemoGo'
 import NoticeGo from './components/notice/NoticeGo'
+import OAAA from './oops/ClaAAA'
+import ClaExtends from './oops/ClaExtends'
+import ClaOver from './oops/ClaOver'
+import ClaOverriding from './oops/ClaOverriding'
+import MyCom from './oops/MyCom'
 
 createRoot(document.getElementById('root')).render(
   <>
@@ -33,10 +38,15 @@ createRoot(document.getElementById('root')).render(
       <ExamList/>
       <EffectWatch/>
       <UseMemoGo/>
+      <NoticeGo/>  
+      <OAAA/>
+      <ClaExtends/>
+      <ClaOver/>
+      <ClaOverriding/>
     */
     }
-    <NoticeGo/>  
-
+    
+    <MyCom/>
     
 
   </>
