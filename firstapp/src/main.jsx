@@ -20,6 +20,8 @@ import ClaExtends from './oops/ClaExtends'
 import ClaOver from './oops/ClaOver'
 import ClaOverriding from './oops/ClaOverriding'
 import MyCom from './oops/MyCom'
+import ClaLifeCycle from './oops/ClaLifeCycle'
+import ReduxGo from './ReduxGo'
 
 createRoot(document.getElementById('root')).render(
   <>
@@ -43,10 +45,15 @@ createRoot(document.getElementById('root')).render(
       <ClaExtends/>
       <ClaOver/>
       <ClaOverriding/>
+      <MyCom/>
+      <ClaLifeCycle/>
     */
     }
     
-    <MyCom/>
+    
+    
+
+    <ReduxGo/>
     
 
   </>
