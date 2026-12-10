@@ -1,4 +1,8 @@
 import { createRoot } from 'react-dom/client'
+import {Provider} from "react-redux"  // 하위 컴포넌트들이 Redux store에 접근할 수 있게 감싸주는 컴포넌트
+
+//export const stst 
+import {stst} from './store/MyStore'  // 전역 상태 저장소 
 
 import Calc from './components/basic/Calc'
 import Control from './components/basic/Control'
@@ -51,10 +55,10 @@ createRoot(document.getElementById('root')).render(
     }
     
     
-    
-
-    <ReduxGo/>
-    
+    {/* stst 스토어를 연결해서 안쪽 모든 컴포넌트에서 useSelector, useDispatch 사용하게 함 */}
+    <Provider store={stst}>
+      <ReduxGo/>
+    </Provider>
 
   </>
 )
