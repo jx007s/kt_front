@@ -16,10 +16,10 @@ import ListBody from "./ListBody"
 export default async function abcd({params}){
 
     // Suspense :  동적 라우팅에서 await params  호출 에 대한 일시정지 기능 부여
-    //    동적 라우팅 변수를 자식 컴포넌트에 부여하여 처리
+    //    동적 라우팅 변수를 자식 컴포넌트에 부여하여 처리 : 자식 컴포넌트에 params를 그대로 넘김
     return (
         <Suspense fallback={<div>상품목록 가져오는 중....</div>}>
-            <ListBody />
+            <ListBody params={params}/>
            
         </Suspense>
 
