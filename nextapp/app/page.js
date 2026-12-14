@@ -13,19 +13,21 @@ function aaa(){
 
   return (<>
     <h1>Page.js 입니다</h1>
-    {/* <a href="/info">회사소개</a>
+    <a href="/info">회사소개</a>
     <a href="/gallery">갤러리</a>
-    <a href="/product">제품</a>
-    <a href="/center">고객센터</a> */}
+    <a href="/center">고객센터</a>
     {/* {arr.map((vv,i)=><a key={i} href={vv.go}>{vv.title}</a>)} */}
-    {arr.map((vv,i)=><Link key={i} href={vv.go}>{vv.title}</Link>)} 
+    {/* {arr.map((vv,i)=><Link key={i} href={vv.go}>{vv.title}</Link>)}  */}
     <hr/>
     {/* <a href="/product/tv/list">tv</a>
     <a href="/product/phone/list">phone</a>
     <a href="/product/tablet/list">table</a>
     <a href="/product/car/list">car</a> */}
-    {products.map((vv,i)=><Link key={i} href={`/product/${vv}/list`}>{vv}</Link>)} 
+    {products.map((vv,i)=><Link key={i} href={`/product/${vv}/list`}>{vv}</Link>)}
     {/* car는 없는 목록으로 에러유발 */}
+    <hr/>
+    <Link href={`/parallelgo`}>parallelgo</Link>
+    <Link href={`/parallelgo/1234`}>parallelgo/1234</Link>
   </>)
 }
 
