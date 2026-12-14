@@ -27,7 +27,7 @@ function aaa(){
     {/* car는 없는 목록으로 에러유발 */}
     <hr/>
     <Link href={`/parallelgo`}>parallelgo</Link>
-    <Link href={`/parallelgo/1234`}>parallelgo/1234</Link>
+    
   </>)
 }
 
