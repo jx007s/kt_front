@@ -27,7 +27,16 @@ function aaa(){
     {/* car는 없는 목록으로 에러유발 */}
     <hr/>
     <Link href={`/parallelgo`}>parallelgo</Link>
-    
+    <h2>catch-all</h2>
+    <Link href={`/news`}>news</Link>
+    <Link href={`/news/aaa`}>/news/aaa</Link>
+    <Link href={`/news/bbb/123`}>/news/bbb/123</Link>
+    <Link href={`/news/ccc/456/qwer`}>/news/ccc/456/qwer</Link>
+    <h2>Optional-catch-all</h2>
+    <Link href={`/sports`}>/sports</Link>
+    <Link href={`/sports/aaa`}>/sports/aaa</Link>
+    <Link href={`/sports/bbb/123`}>/sports/bbb/123</Link>
+    <Link href={`/sports/ccc/456/qwer`}>/sports/ccc/456/qwer</Link>
   </>)
 }
 
