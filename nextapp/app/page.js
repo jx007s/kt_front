@@ -37,6 +37,10 @@ function aaa(){
     <Link href={`/sports/aaa`}>/sports/aaa</Link>
     <Link href={`/sports/bbb/123`}>/sports/bbb/123</Link>
     <Link href={`/sports/ccc/456/qwer`}>/sports/ccc/456/qwer</Link>
+    <h2>query</h2>
+    <Link href={`/querygo?aid=aaa&age=27&marriage=true`}>/querygo</Link>
+    <Link href={`/queryclient?pname=zxcv&kor=87&eng=67`}>/queryclient</Link>
+    <Link href={`/joinForm`}>/joinForm</Link>
   </>)
 }
 
