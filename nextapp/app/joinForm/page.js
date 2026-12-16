@@ -33,6 +33,7 @@ function page(props) {
 
 
           <h2>폼 POST 입니다</h2>
+          {/* form에서 지정하는 method : GET, POST 만 가능 PUT, DELETE, FATCH는 javascript를 이용하여 처리해야 한다 */}
           <form onSubmit={submitGo} action="/joinReg2" method="POST">
                 <fieldset>
                     <label>aid <input  name="aid" /></label>

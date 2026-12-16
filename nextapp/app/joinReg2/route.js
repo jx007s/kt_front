@@ -54,3 +54,9 @@ export async function POST(request){
          {status:303}
     )
 }
+
+/*
+    POST 방식만 할 것
+    examForm -> examReg -> examDone
+
+*/
