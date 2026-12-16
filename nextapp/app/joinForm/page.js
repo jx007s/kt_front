@@ -33,7 +33,7 @@ function page(props) {
 
 
           <h2>폼 POST 입니다</h2>
-          <form onSubmit={submitGo} action="/joinReg2" method="POST">
+          <form onSubmit={submitGo} action="/joinasdf" method="POST">
                 <fieldset>
                     <label>aid <input  name="aid" /></label>
                 </fieldset>
