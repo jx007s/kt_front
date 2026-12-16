@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+
 // NextResponse  : new Response 와 유사, 기능이 더 많음
                     // 응답객체 - 클라이언트에게 전달하는 내용들을 처리
 
@@ -11,9 +12,42 @@ import { NextResponse } from "next/server"
 export async function POST(request){
     const frmData = await request.formData()
     console.log(frmData)
+        /*
+        FormData {
+        aid: 'gfege',
+        age: '32',
+        upfile: File {   // 파일관련 정보
+            size: 431463,
+            type: 'image/jpeg',
+            name: 'KakaoTalk_20230811_164541880.jpg',
+            lastModified: 1797398141769
+        },
+        marriage: 'true'
+        }
+        */
+
+
     //console.log(frmData.aid)
     let aid = frmData.get("aid")
-    console.log(aid)
+    let upfile = frmData.get("upfile")
+
+    console.log(`aid : ${aid}`)
+    //console.log(upfile)
+    // 업로드된 파일정보
+    console.log(`upfile 이름 : ${upfile.name}`)
+    console.log(`upfile 크기 : ${upfile.size}`)
+    console.log(`upfile 타입 : ${upfile.type}`)
+    console.log(`upfile 마지막수정날짜 : ${upfile.lastModified}`)
+
+    // 파일내용 => ArrayBuffer 형태로 저장
+    const bbb = await upfile.arrayBuffer()
+    // 파일저장 : ArrayBuffer -> Buffer 로 변환
+    const buffer = Buffer.from(bbb)
+
+    console.log(`upfile 파일실제 내용 : ${bbb}`)
+    console.log(bbb)
+    console.log("------------------")
+    console.log(buffer)
     console.log("joinReg2 route 진입")
 
     //return new Response(null, {status:204})
@@ -60,3 +94,4 @@ export async function POST(request){
     examForm -> examReg -> examDone
 
 */
+

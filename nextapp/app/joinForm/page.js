@@ -34,12 +34,17 @@ function page(props) {
 
           <h2>폼 POST 입니다</h2>
           {/* form에서 지정하는 method : GET, POST 만 가능 PUT, DELETE, FATCH는 javascript를 이용하여 처리해야 한다 */}
-          <form onSubmit={submitGo} action="/joinReg2" method="POST">
+
+          {/* 파일 업로드의 필수 조건 : form , POST, multipart/form-data */}
+          <form onSubmit={submitGo} action="/joinReg2" method="POST" encType='multipart/form-data'>
                 <fieldset>
                     <label>aid <input  name="aid" /></label>
                 </fieldset>
                 <fieldset>
                     <label>나이 <input  name="age" /></label>
+                </fieldset>
+                <fieldset>
+                    <label>파일 <input  name="upfile" type='file' /></label>
                 </fieldset>
                 <fieldset>
                     결혼
