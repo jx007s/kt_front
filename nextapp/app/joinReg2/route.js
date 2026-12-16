@@ -1,3 +1,7 @@
+import { NextResponse } from "next/server"
+// NextResponse  : new Response 와 유사, 기능이 더 많음
+                    // 응답객체 - 클라이언트에게 전달하는 내용들을 처리
+
 /*  route.js 와 page.js 는 동시에 같이 있을 수 없다
  route.js - POST 와 같은 응답 이후 처리 
       ==> 화면 처리가 필요한 경우 Redirect하거나 화면 처리를 별도로 해야 한다
@@ -7,9 +11,46 @@
 export async function POST(request){
     const frmData = await request.formData()
     console.log(frmData)
-    console.log(frmData.aid)
+    //console.log(frmData.aid)
+    let aid = frmData.get("aid")
+    console.log(aid)
     console.log("joinReg2 route 진입")
 
-    return new Response(null, {status:204})
+    //return new Response(null, {status:204})
     // 페이지 화면을 보여주지 않고 상태코드를 204로 처리
+    const ttt = `<!DOCTYPE html>
+                <html lang="en">
+                <head>
+                <meta charset="UTF-8">
+                <body>
+                <script>
+                    alert('등록되었지롱')
+                    //history.back() // 이전 화면으로 돌아가기
+                </script>
+                </body>
+                </html>
+                `
+
+// 문자열을 만들어 리턴
+/*
+    return new Response(ttt,{
+        status:200,
+        headers:{"Content-Type":"text/html; charset=utf-8"}
+    })
+*/
+
+    const qqq = new URLSearchParams({
+        aid : aid
+    })
+
+    //redirect - 다른 페이지로 이동
+    // new URL - 이동할 주소 정보를 생성
+            //  "/joinReg2/done" : 클라이언트에게 이동하라고 지시하는 주소
+            //   request.url : 현재 요청된 주소
+             //     --> 이전 주소를 검사하여 접근정책에 위배되는지 확인함
+             //  status:303 : 클라이언트에게 현재 상태를 리다이렉트 한다는 것으로 알려줌
+    return NextResponse.redirect(
+         new URL(`/joinReg2/done?${qqq.toString()}`, request.url),
+         {status:303}
+    )
 }
