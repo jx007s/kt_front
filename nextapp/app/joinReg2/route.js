@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import {writeFile} from "node:fs/promises"   // fs:파일관련함수
 
 // NextResponse  : new Response 와 유사, 기능이 더 많음
                     // 응답객체 - 클라이언트에게 전달하는 내용들을 처리
@@ -48,8 +49,35 @@ export async function POST(request){
     console.log(bbb)
     console.log("------------------")
     console.log(buffer)
+    //파일저장
+    //절대경로로 사용해야 저장
+    //const saveName = `E:/public/kt_2026_11/kt_front/nextapp/public/fff/${upfile.name}`
+    //프로젝트 기반 경로 사용 불가
+    //const saveName = `/public/fff/${upfile.name}`
+    console.log(process.cwd()) // E:\public\kt_2026_11\kt_front\nextapp  현재 프로젝트 경로
+
+
+    //리다이렉팅 경로 - 실패시 경로
+    let directURL = `/joinReg2/fail`
+
+    if(true){  //파일체크 정상이라면 
+        //파일 저장경로 설정
+        const saveName = `${process.cwd()}/public/fff/${upfile.name}`
+        //파일저장
+        writeFile(saveName ,buffer) // 파일경로, 파일내용(Buffer)
+
+        //결과 보여줄 쿼리문 작성
+        const qqq = new URLSearchParams({
+            aid : aid
+        })
+
+        //성공시 리다이렉팅 경로
+        directURL = `/joinReg2/done?${qqq.toString()}`
+    }
+    
     console.log("joinReg2 route 진입")
 
+    /*
     //return new Response(null, {status:204})
     // 페이지 화면을 보여주지 않고 상태코드를 204로 처리
     const ttt = `<!DOCTYPE html>
@@ -66,16 +94,14 @@ export async function POST(request){
                 `
 
 // 문자열을 만들어 리턴
-/*
+
     return new Response(ttt,{
         status:200,
         headers:{"Content-Type":"text/html; charset=utf-8"}
     })
 */
 
-    const qqq = new URLSearchParams({
-        aid : aid
-    })
+    
 
     //redirect - 다른 페이지로 이동
     // new URL - 이동할 주소 정보를 생성
@@ -83,8 +109,12 @@ export async function POST(request){
             //   request.url : 현재 요청된 주소
              //     --> 이전 주소를 검사하여 접근정책에 위배되는지 확인함
              //  status:303 : 클라이언트에게 현재 상태를 리다이렉트 한다는 것으로 알려줌
+
+
+    
+
     return NextResponse.redirect(
-         new URL(`/joinReg2/done?${qqq.toString()}`, request.url),
+         new URL(directURL, request.url),
          {status:303}
     )
 }
