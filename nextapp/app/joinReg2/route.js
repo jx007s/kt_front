@@ -123,5 +123,9 @@ export async function POST(request){
     POST 방식만 할 것
     examForm -> examReg -> examDone
 
+
+    이미지 업로드시에만 done 진입
+    이미지가 아닌 겨우 fail 에서 경고 메세지 확인후 다시 업로드 유도
+
 */
 
