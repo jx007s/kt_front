@@ -1,12 +1,10 @@
 "use client"
-import React, { useState } from 'react';
+import React  from 'react';
 
 
 function page(props) {
 
-    const [aid, setAid] = useState("")
-    const [age, setAge] = useState(0)
-    const [marriage, setMarriage] = useState(false)
+    
 
     function submitGo(e){
         e.preventDefault()
@@ -20,32 +18,32 @@ function page(props) {
           <h2>폼 GET 입니다</h2>
           <form onSubmit={submitGo} action="/joinReg">
                 <fieldset>
-                    <label>aid <input value={aid} name="aid" onChange={(e)=>setAid(e.target.value)}/></label>
+                    <label>aid <input  name="aid" /></label>
                 </fieldset>
                 <fieldset>
-                    <label>나이 <input value={age} name="age" onChange={(e)=>setAge(e.target.value)}/></label>
+                    <label>나이 <input  name="age" /></label>
                 </fieldset>
                 <fieldset>
                     결혼
-                    <label><input type="radio" name="marriage" value={true} onClick={()=>setMarriage(true)}/>기혼</label>
-                    <label><input type="radio" name="marriage" value={true} onClick={()=>setMarriage(false)}/>미혼</label>
+                    <label><input type="radio" name="marriage" value="true" />기혼</label>
+                    <label><input type="radio" name="marriage" value="false" />미혼</label>
                 </fieldset>
                 <button>전송</button>
           </form>
 
 
           <h2>폼 POST 입니다</h2>
-          <form onSubmit={submitGo} action="/joinReg2">
+          <form onSubmit={submitGo} action="/joinReg2" method="POST">
                 <fieldset>
-                    <label>aid <input value={aid} name="aid" onChange={(e)=>setAid(e.target.value)}/></label>
+                    <label>aid <input  name="aid" /></label>
                 </fieldset>
                 <fieldset>
-                    <label>나이 <input value={age} name="age" onChange={(e)=>setAge(e.target.value)}/></label>
+                    <label>나이 <input  name="age" /></label>
                 </fieldset>
                 <fieldset>
                     결혼
-                    <label><input type="radio" name="marriage" value={true} onClick={()=>setMarriage(true)}/>기혼</label>
-                    <label><input type="radio" name="marriage" value={true} onClick={()=>setMarriage(false)}/>미혼</label>
+                    <label><input type="radio" name="marriage" value="true" />기혼</label>
+                    <label><input type="radio" name="marriage" value="false" />미혼</label>
                 </fieldset>
                 <button>전송</button>
           </form>
