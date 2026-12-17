@@ -11,6 +11,11 @@ export async function POST(request){
     let upfileArr = frmData.getAll("upfile") //multiple로 여러개 선택한 이미지 정보를 배열로 리턴
     //console.log(upfileArr)
     // 업로드된 파일정보
+
+    // 모두 이미지인지 확인결과 받을 변수
+    let imgchk = true
+
+    //이미지인지 확인
     for(const i in upfileArr){
         const upfile = upfileArr[i]
         console.log(`upfileArr[${i}] ----------`)
@@ -19,36 +24,36 @@ export async function POST(request){
         console.log(`타입 : ${upfile.type}`)
         console.log(`마지막수정날짜 : ${upfile.lastModified}`)
 
-        // 파일내용 => ArrayBuffer 형태로 저장
-        const bbb = await upfile.arrayBuffer()
-        // 파일저장 : ArrayBuffer -> Buffer 로 변환
-        const buffer = Buffer.from(bbb)
-
-        //console.log(`upfile 파일실제 내용 : ${bbb}`)
-        //console.log(bbb)
-        //console.log("------------------")
-        //console.log(buffer)
-        
-        
-        //각 파일 저장경로 설정
-        const saveName = `${process.cwd()}/public/fff/${upfile.name}`
-        //각각의 파일저장
-        writeFile(saveName ,buffer) // 파일경로, 파일내용(Buffer)
-
-
+        //imgchk = false //이미지가 아니다
     }
 
-   
-    
-    
+    let directURL = "/joinReg3/fail"
 
-    //결과 보여줄 쿼리문 작성
-    const qqq = new URLSearchParams({
-        aid : aid
-    })
+    if(imgchk){ //모두다 이미지 파일이다
 
-    //리다이렉팅 경로
-   let directURL = `/joinReg3/done?${qqq.toString()}`
+        //리다이렉팅 경로
+        //결과 보여줄 쿼리문 작성
+        const qqq = new URLSearchParams({
+            aid : aid
+        })
+
+        directURL = `/joinReg3/done?${qqq.toString()}`
+
+         //저장
+        for(const i in upfileArr){
+            const upfile = upfileArr[i]
+            
+            // 파일내용 => ArrayBuffer 형태로 저장
+            const bbb = await upfile.arrayBuffer()
+            // 파일저장 : ArrayBuffer -> Buffer 로 변환
+            const buffer = Buffer.from(bbb)
+
+            //각 파일 저장경로 설정
+            const saveName = `${process.cwd()}/public/fff/${upfile.name}`
+            //각각의 파일저장
+            writeFile(saveName ,buffer) // 파일경로, 파일내용(Buffer)
+        }
+    }
    
     console.log("joinReg3 route 진입")
 

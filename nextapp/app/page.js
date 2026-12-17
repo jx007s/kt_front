@@ -41,17 +41,12 @@ function aaa(){
     <Link href={`/querygo?aid=aaa&age=27&marriage=true`}>/querygo</Link>
     <Link href={`/queryclient?pname=zxcv&kor=87&eng=67`}>/queryclient</Link>
     <Link href={`/joinForm`}>/joinForm</Link>
+     <h2>fetch</h2>
+    <Link href={`/fetchgo`}>/fetchgo</Link>
+    <Link href={`/fetchgo2`}>/fetchgo2</Link>
   </>)
 }
 
 
 export default aaa
 
-/*
-thirdapp 생성
-기본 - 두번째앱니다   --> 1반,2반,3반 동적라우팅  4반 : 없는반에요
-학교소개
-학생목록  // 1,2,3 
-시험목록
-
-*/

@@ -5,7 +5,7 @@ export function proxy(request){
     //자동으로 진입
     //서버에서 작동되므로 터미널에서 확인됀다
     
-    const {pathname} = request.nextUrl
+    //const {pathname} = request.nextUrl
 
 
     // 정적 앱라우팅
@@ -14,7 +14,7 @@ export function proxy(request){
 
     // http://localhost:3001/info 입력되었을 경우
     // pathname : /info
-    console.log(`proxy 진입 ${pathname}`)
+    //console.log(`proxy 진입 ${pathname}`)
 
     /*
     NextResponse  : URL 을 이용한 요청이 있을때 어떻게 응답할 것이지 결정하는 객체
