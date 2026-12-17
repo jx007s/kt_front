@@ -53,6 +53,26 @@ function page(props) {
                 </fieldset>
                 <button>전송</button>
           </form>
+
+
+          <h2>multiple 입니다</h2>
+          <form onSubmit={submitGo} action="/joinReg3" method="POST" encType='multipart/form-data'>
+                <fieldset>
+                    <label>aid <input  name="aid" /></label>
+                </fieldset>
+                <fieldset>
+                    <label>나이 <input  name="age" /></label>
+                </fieldset>
+                <fieldset>
+                    <label>파일 <input  name="upfile" type='file' multiple/></label>
+                </fieldset>
+                <fieldset>
+                    결혼
+                    <label><input type="radio" name="marriage" value="true" />기혼</label>
+                    <label><input type="radio" name="marriage" value="false" />미혼</label>
+                </fieldset>
+                <button>전송</button>
+          </form>
         </>
     );
 }
