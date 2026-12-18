@@ -1,6 +1,8 @@
 import React from 'react';
 import { Suspense } from 'react';
 
+
+
 async function Werty({searchParams}){
 
     const params = await searchParams

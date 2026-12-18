@@ -29,6 +29,8 @@ function page(props) {
     function fn_1(){
         console.log("fn_1 실행")
         router.push(`/querygo?aid=bbb&age=34&marriage=true`)
+        //  NextJS 가 이렇게 변환시켜서 접근한다
+        // <querygo serarchParams={aid:bbb, age:34 ,marriage:true} />
         // router.push(URL) :  Link 와 같은 기능
     }
 

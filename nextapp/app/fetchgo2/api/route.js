@@ -18,7 +18,7 @@ export function GET(request){
 }
 
 export async function POST(request){
-    const {searchParams} = request.nextUrl
+    const {searchParams} = request.nextUrl  // request.nextUrl => props 와 유사기능
     console.log(request.nextUrl.searchParams)
 
     const dd = await request.text() //body 로 보낸데이터 받기
@@ -43,9 +43,19 @@ export async function POST(request){
 
 }
 
-export function PUT(request){
+export async function PUT(request){
     const {searchParams} = request.nextUrl
     console.log(request.nextUrl.searchParams)
+
+    const dd = await request.text() //body 로 보낸데이터 받기
+    console.log(dd)     //json 형태의 문자열
+
+    const bodyData = JSON.parse(dd) //문자열 -> JSON 으로 변환
+                        //    parse() <---->  format()
+                        //    데이터           문자열
+    console.log(bodyData.email)
+    console.log(bodyData.tel)
+    
 
     console.log(`fetchgo2/api/PUT 실행`)
 
@@ -56,9 +66,18 @@ export function PUT(request){
 
 }
 
-export function PATCH(request){
+export async function PATCH(request){
     const {searchParams} = request.nextUrl
     console.log(request.nextUrl.searchParams)
+
+    const dd = await request.text() //body 로 보낸데이터 받기
+    console.log(dd)     //json 형태의 문자열
+
+    const bodyData = JSON.parse(dd) //문자열 -> JSON 으로 변환
+                        //    parse() <---->  format()
+                        //    데이터           문자열
+    console.log(bodyData.email)
+    console.log(bodyData.tel)
 
     console.log(`fetchgo2/api/PATCH 실행`)
 
@@ -69,9 +88,18 @@ export function PATCH(request){
 
 }
 
-export function DELETE(request){
+export async function DELETE(request){
     const {searchParams} = request.nextUrl
     console.log(request.nextUrl.searchParams)
+
+    const dd = await request.text() //body 로 보낸데이터 받기
+    console.log(dd)     //json 형태의 문자열
+
+    const bodyData = JSON.parse(dd) //문자열 -> JSON 으로 변환
+                        //    parse() <---->  format()
+                        //    데이터           문자열
+    console.log(bodyData.email)
+    console.log(bodyData.tel)
 
     console.log(`fetchgo2/api/DELETE 실행`)
 

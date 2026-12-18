@@ -1,6 +1,31 @@
 "use client"
 import React, { useState } from 'react';
 
+/*
+server                                                    client
+route.js                                                  page.js
+           <-------------------------------------------   
+                          fetch
+            GET,POST,PUT,DELETE,PATCH(RESTful 방식)
+            GET :  query, 동적세그먼트 (데이터의 길이와 갯수가 한계가 있음-URL에 노출됨)
+            POST,PUT,DELETE,PATCH : 위의 것포함, body
+
+응답시
+searchParams : query
+params : 동적세그먼트
+request.text() : body
+.... 가공처리, DB 처리 등등등
+
+
+            ----------------------------------------->   
+                    Response 응답
+
+Response로 리턴 : page.js 의 화면처리 함수 return 처리와 유사
+route.js ==> 페이지 화면 처리를 자동으로 하지 않는다
+
+*/
+
+
 function page(props) {
 
     const [res, setRes] = useState("")

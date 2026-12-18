@@ -13,7 +13,7 @@
     <Link href={`/news/bbb/123`}>/news/bbb/123</Link>           ==> arr =  ['bbb','123']
     <Link href={`/news/ccc/456/qwer`}>/news/ccc/456/qwer</Link> ==> arr =  ['ccc','456','qwer']
 
-    
+   
 */
 import { Suspense } from "react"
 
