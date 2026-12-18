@@ -45,6 +45,7 @@ function aaa(){
     <Link href={`/fetchgo`}>/fetchgo</Link>
     <Link href={`/fetchgo2`}>/fetchgo2</Link>
     <Link href={`/fetchgo3`}>/fetchgo3</Link>
+    <Link href={`/downgo`}>/downgo</Link>
   </>)
 }
 
