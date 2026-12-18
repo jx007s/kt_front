@@ -17,8 +17,8 @@ export async function GET(request){
 
     
 
-    let filename = '장수풍뎅이.txt'
-    filename = '%EC%9E%A5%EC%88%98%ED%92%8D%EB%8E%85%EC%9D%B4.txt'
+    let filename = 'aaa.txt'
+    filename = '장수풍뎅이.txt'
 
     try {
         // 읽어들일 파일 경로
@@ -28,8 +28,20 @@ export async function GET(request){
         const buffer = await readFile(readPath)
 
         console.log(buffer)   
-        let dd =`attachment; filename=${filename}`
+
+
+        /// 파일명 한글 처리 시작
+        const asciiFallback = filename.replace(/[^\x20-\x7E]/g,'_')
+        // replace : 바꿔치는 함수
+        // ASCII 가 아닌 것을 밑줄로 바꿀 대체 파일명 : 장수풍뎅이.txt-> _____.txt
+        const encName = encodeURIComponent(filename)
+        //  %EC%9E%A5%EC%88%98%ED%92%8D%EB%8E%85%EC%9D%B4.txt
+
+        console.log(`${asciiFallback} , ${encName}`)
+
+        let dd =`attachment; filename=${asciiFallback}; filename*=UTF-8''${encName}`
         console.log(dd) 
+        /// 파일명 한글 처리 끝
         return new NextResponse(
             buffer,
             {
