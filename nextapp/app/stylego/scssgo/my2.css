@@ -1,0 +1,6 @@
+.gen > div >  div{
+    background-color: #fa0;
+    height: 20px + 20px;
+    /*더하기 연산 불가*/
+    /* //주석처리 */
+}

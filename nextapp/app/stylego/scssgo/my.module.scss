@@ -1,0 +1,191 @@
+@use "sass:list";  // list.index() 사용하기위해 필요
+
+
+// scss 사용시 태그 선택자 권장 안함
+/*
+main{
+    border: 1px solid #888;
+}*/
+
+.mm{
+    border: 1px solid #888;
+}
+
+.mm > div > div{
+    background-color: #ff0;
+}
+.mm > div > h3{
+    background-color: #0ff;
+}
+.mm > div > h3:active{
+    background-color: #0f0;
+}
+
+.mm2 {
+    border: 1px solid #f00;
+    div {
+        div{    // 중첩기능 가능
+            background-color: #ff0;
+        }
+        h3{
+            background-color: #0ff;
+            &:active{  //& : 상위선택자를 참조
+                background-color: #0f0;
+            }
+        }
+
+    }
+}
+
+.mm3{
+    border: 1px solid #00f;
+    div{
+        border: 1px solid #f00;
+        background-color: #ff0;
+        &:nth-of-type(1){
+            height: 10px + 30px;  //더하기 연산 가능
+        }
+        &:nth-of-type(2){
+            height: 30px * 2;
+        }
+        &:nth-of-type(3){
+            height: (90px / 2);
+        }
+        &:nth-of-type(3)::after{
+            content:"아기상어" + "뚜루루 뚜루";
+        }
+    }
+    
+} 
+
+// 함수처럼 사용  :: 속성을 반환
+@mixin mybg{
+    background-color: #0ff;
+    border: 2px solid #f00;
+}
+
+@mixin mybg2($aa:2px, $bb){ //매개변수 지정, $aa:2px 기본값 설정
+    background-color: #0ff;
+    border: $aa solid $bb;
+}
+
+.mm4{
+    
+    div{
+        &:nth-of-type(1){
+            @include mybg       // mixin 호출
+        }  
+        &:nth-of-type(2){
+            @include mybg2($aa:4px, $bb:#00f)       // mixin 호출
+        }  
+        &:nth-of-type(3){
+            @include mybg2($bb:#00f)       // mixin 호출
+        }
+        &:nth-of-type(4){
+            //@include mybg2() 기본값이 업는 매개변수 지정 필수
+        }    
+    }
+    
+} 
+
+// 함수 선언 - 1개의 값을 반환
+@function fn_1($no1:10, $no2:20){
+    @return $no1 + $no2;
+}
+
+
+
+.mm5{
+    
+    div{
+        background-color: #ff0;
+        &:nth-of-type(1){
+            // @include 없이 함수호출 : 필요한 부품으로 사용가능
+            width: fn_1(100,200);
+        }  
+        &:nth-of-type(2){
+            border: fn_1(3,2) solid #f00;
+        }  
+        &:nth-of-type(3){
+            width: fn_1(30,40)*1%;
+        }  
+    }
+    
+} 
+
+$ww : 150px;
+
+
+@function fn_2($no1){
+    @if $no1 >= 150 and $no1 <= 300{
+        @return #f00;
+    }@else{
+        @return #00f;
+    }
+    
+}
+
+.mm6{
+    
+    div{
+        background-color: #ff0;
+
+        &:nth-of-type(1){
+          width: if($ww > 300px , $ww, 100px);
+        }  
+        &:nth-of-type(2){
+            @if $ww >= 400{
+                color: #f00;
+            }@else if $ww >= 200{
+                color: #fa0;
+            }@else{
+                color: #0f0;
+            }
+          
+        }  
+        &:nth-of-type(3){
+            color:fn_2(100)
+        }
+        &:nth-of-type(4){
+            color:fn_2(200)
+        }  
+        &:nth-of-type(5){
+            color:fn_2(400)
+        }
+    }
+    
+} 
+
+
+.mm7{
+    
+    div{
+        background-color: #ff0;
+
+        @for $i from 1 through 5{  // 1 -> 5
+            //&:nth-of-type($i){
+            &:nth-of-type(#{$i}){
+            
+                width: 50px * $i;
+            }
+        }
+   
+    }    
+} 
+
+$arr : (box, 타이포그라피1, 타이포그라피2, 태극기);
+
+.mm8{
+    div{
+        
+        @each $e in $arr{  // 1 -> 5
+            $i:list.index($arr, $e); // $e가 $arr 에서 몇번째
+
+            &:nth-of-type(#{$i}){
+            
+                width: 50px * $i;
+            }
+        }
+   
+    }    
+} 
