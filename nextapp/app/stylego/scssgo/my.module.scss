@@ -177,10 +177,9 @@ $arr : (box, 타이포그라피1, 타이포그라피2, 태극기);
 
 .mm8{
     div{
-        
+    background-color: #ff0;
         @each $e in $arr{  // 1 -> 5
             $i:list.index($arr, $e); // $e가 $arr 에서 몇번째
-
             &:nth-of-type(#{$i}){
             
                 width: 50px * $i;
