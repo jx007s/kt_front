@@ -13,10 +13,13 @@ function page(props) {
         })
 
         const disposition = rr.headers.get("Content-Disposition")
-        const pos = disposition.indexOf("filename=")
-        const filename = disposition.slice(pos+"filename=".length)
+        //const pos = disposition.indexOf("filename=")
+        //const filename = disposition.slice(pos+"filename=".length)
+        //console.log(filename)
+        const utf8nn = disposition.match(/filename\*=UTF-8''([^;]+)/i)
+        let filename = decodeURIComponent(utf8nn[1])  // encoding 글자 -> 평서문
         console.log(filename)
-
+        /*
         // blob() : 바이너리 데이터 응답 수신
         const blob = await rr.blob()
         //console.log(blob)
@@ -34,7 +37,7 @@ function page(props) {
         atag.click()    //a 태그 클릭-->  저장 유도
         atag.remove()   //a 태그 제거
         URL.revokeObjectURL(objURL) //브라우저 해제
-
+        */
 
 
     }
