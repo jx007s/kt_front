@@ -30,16 +30,40 @@ const MyInput = styled.input.attrs({size:10, maxLength:9})`
     background-color:#ff0;
 `
 
+// 하위 객체 스타일 지정 가능
 const MyBig = styled.div`
     width:200px;
     height:300px;
     border:1px solid #888;
+
+    h3{
+        color:#f00;
+    }
+
+    .sm1{
+        width:100px;
+        height:50px;
+        background-color:#0f0;
+    }
+    .sm1:hover{
+        background-color:#f0f;
+    }
+
+    .sm2{
+        margin:10px;
+        width:180px;
+        height:100px;
+        background-color:#fa0;
+        &:hover{
+            background-color:#f0f;
+        }
+    }
 `;
 
 function page(props) {
     return (
         <>
-        <h2>stcompgo 입니다</h2>
+        <h3>stcompgo 입니다</h3>
         <MyBtn1>버튼1</MyBtn1>
         <MyBtn2>버튼2</MyBtn2>
         <MyBtn3 ccc={'#0f0'}>버튼3</MyBtn3>
@@ -49,8 +73,9 @@ function page(props) {
         <input></input>
         <MyInput/>
         <MyBig>
-
-            
+            <h3>big_h3 입니다</h3>
+            <div className="sm1">sm1입니다</div>
+            <div className="sm2">sm2입니다</div>
         </MyBig>
         </>
     );
