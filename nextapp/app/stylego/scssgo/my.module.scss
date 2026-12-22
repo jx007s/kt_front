@@ -174,15 +174,18 @@ $ww : 150px;
 } 
 
 $arr : (box, 타이포그라피1, 타이포그라피2, 태극기);
+$arr2: (#f00,#fa0,#0f0,#0ff);
 
 .mm8{
     div{
-    background-color: #ff0;
+        
+        
         @each $e in $arr{  // 1 -> 5
             $i:list.index($arr, $e); // $e가 $arr 에서 몇번째
             &:nth-of-type(#{$i}){
-            
-                width: 50px * $i;
+                background:url("/fff/#{$e}.png");
+                background-size: 50px;
+                color: list.nth($arr2,$i); //다른배열의 인덱스로 호출
             }
         }
    

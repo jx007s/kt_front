@@ -49,6 +49,7 @@ function aaa(){
     <h2>style</h2>
     <Link href={`/stylego`}>/stylego</Link>
     <Link href={`/stylego/scssgo`}>/stylego/scssgo</Link>
+    <Link href={`/stylego/stcompgo`}>/stylego/stcompgo</Link>
   </>)
 }
 
