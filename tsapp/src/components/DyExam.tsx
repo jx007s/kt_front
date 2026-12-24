@@ -120,6 +120,7 @@ function DyExam() {
 
 export default DyExam;
 /*
+DyShapeGo.tsx
 도형의 종류, 둘레, 넓이를 출력하세요
 부모: 도형
 
