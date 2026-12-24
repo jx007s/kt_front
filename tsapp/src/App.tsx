@@ -2,7 +2,9 @@
 //import Calc2 from './components/Calc2'
 //import Rectangle from './components/Rectangle'
 //import ExtendsGo from './components/ExtendsGo'
-import DyExam from './components/DyExam'
+//import DyExam from './components/DyExam'
+//import OverlodingGo from "./components/OverlodingGo"
+import AssertGo from "./components/AssertGo"
 
 function App() {
   
@@ -15,9 +17,12 @@ function App() {
       <Calc2/> 
       <Rectangle/>
       <ExtendsGo/>
-      */}
-      
       <DyExam/>
+      <OverlodingGo/>
+      */}
+      <AssertGo/>
+      
+      
     </>
   )
 }
