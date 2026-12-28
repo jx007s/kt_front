@@ -11,7 +11,7 @@ import React from 'react';
 (재정의)
 */
 
-class DyStud{
+abstract class DyStud{
 
     kind:string
     pname:String
@@ -24,7 +24,9 @@ class DyStud{
         this.pname = pname
         this.jum = jum   
     }
-    calc(){}
+    //calc(){}
+    // 리턴형이 없을 경우 void로 지정
+    abstract calc():void
 
     totCalc(){
         this.tot = 0

@@ -4,7 +4,8 @@
 //import ExtendsGo from './components/ExtendsGo'
 //import DyExam from './components/DyExam'
 //import OverlodingGo from "./components/OverlodingGo"
-import AssertGo from "./components/AssertGo"
+//import AssertGo from "./components/AssertGo"
+import AbstractGo from "./components/AbstractGo"
 
 function App() {
   
@@ -19,9 +20,10 @@ function App() {
       <ExtendsGo/>
       <DyExam/>
       <OverlodingGo/>
-      */}
       <AssertGo/>
+      */}
       
+      <AbstractGo/>
       
     </>
   )
