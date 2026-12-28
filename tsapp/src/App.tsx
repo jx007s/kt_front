@@ -5,7 +5,8 @@
 //import DyExam from './components/DyExam'
 //import OverlodingGo from "./components/OverlodingGo"
 //import AssertGo from "./components/AssertGo"
-import AbstractGo from "./components/AbstractGo"
+//import AbstractGo from "./components/AbstractGo"
+import AccessModifiers from "./components/AccessModifiers"
 
 function App() {
   
@@ -21,10 +22,12 @@ function App() {
       <DyExam/>
       <OverlodingGo/>
       <AssertGo/>
+      <AbstractGo/>
       */}
       
-      <AbstractGo/>
       
+        
+        <AccessModifiers/>
     </>
   )
 }
