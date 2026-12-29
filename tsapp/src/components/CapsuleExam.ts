@@ -19,6 +19,22 @@ export default class CapsuleExam{
         this.avg = this.tot / this.jum.length
     }
 
+    getKor(){
+        return this.jum[0]
+    }
+    getEng(){
+        return this.jum[1]
+    }
+    getMat(){
+        return this.jum[2]
+    }
+    getTot(){
+        return this.tot
+    }
+    getAvg(){
+        return Math.round(this.avg)
+    }
+
     toString(){
         return `${this.pname} , ${this.jum} , ${this.tot} , ${this.avg}`
     }

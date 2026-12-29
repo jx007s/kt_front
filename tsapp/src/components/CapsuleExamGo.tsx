@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import CapsuleExamForm from './CapsuleExamForm';
 import CapsuleExam from './CapsuleExam';
+import CapsuleExamList from './CapsuleExamList';
 
 /*
 CapsuleExamGo
@@ -21,16 +22,24 @@ CapsuleExamGo
 
 function CapsuleExamGo() {
 
-    function addStud(st:CapsuleExam){
-        console.log(`CapsuleExamGo.addStud() 실행 : ${st}`)
+    //stArr:CapsuleExam[]  형태로 state  변수 , setter 선언
+    const [stArr, setStArr] = useState<CapsuleExam[]>([])
+    const [view, setView] = useState('list')
 
+
+    function addStud(st:CapsuleExam){
+        //console.log(`CapsuleExamGo.addStud() 실행 : ${st}`)
+        setStArr([...stArr, st])    //기존 시험정보 에 st 추가
+        //console.log(`stArr : ${stArr}`)
+        setView('list') //추가 후 목록화면으로 변경
     }
 
 
     return (
         <>
           <h2>CapsuleExamGo 입니다</h2>  
-          <CapsuleExamForm onAddStud={addStud}/>
+          {view=='list' && <CapsuleExamList stArr={stArr} onView={setView} />}
+          {view=='write' && <CapsuleExamForm onAddStud={addStud} onView={setView}/>}
         </>
     );
 }
