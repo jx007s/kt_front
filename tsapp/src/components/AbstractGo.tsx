@@ -6,7 +6,7 @@ import React from 'react';
 2. 다형성 - overriding
 3. 추상화 - abstact
 4. 정보은닉 - private
-5. 캡슐화 - setter, getter
+5. 캡슐화 - setter, getter(메소드)
 
 
 */

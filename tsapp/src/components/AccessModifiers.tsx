@@ -18,7 +18,7 @@ class AccPar{
     // const 대신 readonly 사용
     public readonly cc:string = "public.readonly.부모cc"
     protected dd:string = "protected.부모dd"
-    private ee:string = "private.부모ee"
+    private ee:string = "private.부모ee"        //정보은닉
 
     // 멤버요소로 let, const 사용불가 
     //let vaa = 10
@@ -65,15 +65,49 @@ class AccPar{
 class AccChild extends AccPar{
 
     meth_tt2(){
-        console.log('부모 meth_tt() 시작 ----------------')
+        //부모 private 접근불가 : ${this.ee}
+        //console.log(`자식 meth_tt() 시작 ${this.aa},  ${this.bb},  ${this.cc},  ${this.dd},  ${this.ee}`)
+        console.log(`자식 meth_tt() 시작 ${this.aa},  ${this.bb},  ${this.cc},  ${this.dd}`)
         this.meth_1()
         this.meth_2()
         this.meth_333()
         this.meth_4()
         //this.meth_5() 부모 private 접근불가
-        console.log('부모 meth_tt() 끝 ----------------')
+        console.log('자식 meth_tt() 끝 ----------------')
     }
 
+    //일반 메소드 재정의 가능
+    /*
+    meth_1(){
+        console.log(`자식 일반 재정의 meth_1()`)
+    }
+
+    meth_2(){
+        console.log(`자식 일반 재정의 meth_2()`)
+    }
+    public readonly meth_333 = ()=>{
+        console.log(`자식 일반 재정의 meth_2()`)
+    }
+
+    meth_4(){
+        console.log(`자식 일반 재정의 meth_5()`)
+    }*/
+
+    // override : 재정의 한다는 것을 명시적으로 알려준다
+    override meth_1(){
+        console.log(`자식 재정의 meth_1()`)
+    }
+
+    override meth_2(){
+        console.log(`자식 재정의 meth_2()`)
+    }
+    public override  readonly meth_333 = ()=>{ // 상수형태이어도 재정의 가능
+        console.log(`자식 재정의 meth_2()`)
+    }
+
+    override meth_4(){
+        console.log(`자식 재정의 meth_5()`)
+    }
 }
 
 let pp = new AccPar()
@@ -98,6 +132,9 @@ const vb = 20
 
 va = 1111
 //vb = 2222
+
+let cc = new AccChild()
+cc.meth_tt2()
 
 
 

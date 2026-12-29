@@ -6,7 +6,9 @@
 //import OverlodingGo from "./components/OverlodingGo"
 //import AssertGo from "./components/AssertGo"
 //import AbstractGo from "./components/AbstractGo"
-import AccessModifiers from "./components/AccessModifiers"
+//import AccessModifiers from "./components/AccessModifiers"
+//import CapsuleGo from "./components/CapsuleGo"
+import CapsuleExamGo from "./components/CapsuleExamGo"
 
 function App() {
   
@@ -23,11 +25,13 @@ function App() {
       <OverlodingGo/>
       <AssertGo/>
       <AbstractGo/>
+      <AccessModifiers/>
+      <CapsuleGo/>
       */}
       
-      
+      <CapsuleExamGo/>
         
-        <AccessModifiers/>
+        
     </>
   )
 }
