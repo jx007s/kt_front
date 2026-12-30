@@ -8,7 +8,9 @@
 //import AbstractGo from "./components/AbstractGo"
 //import AccessModifiers from "./components/AccessModifiers"
 //import CapsuleGo from "./components/CapsuleGo"
-import CapsuleExamGo from "./components/CapsuleExamGo"
+//import CapsuleExamGo from "./components/CapsuleExamGo"
+//import InterfaceGo from "./components/InterfaceGo"
+import InterfaceMultiGo from "./components/InterfaceMultiGo"
 
 function App() {
   
@@ -27,11 +29,13 @@ function App() {
       <AbstractGo/>
       <AccessModifiers/>
       <CapsuleGo/>
+      <CapsuleExamGo/>
+      <InterfaceGo/>  
       */}
       
-      <CapsuleExamGo/>
-        
-        
+      
+      
+      <InterfaceMultiGo/>
     </>
   )
 }
