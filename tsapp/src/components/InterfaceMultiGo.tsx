@@ -53,6 +53,7 @@ hh.hello()
 let rr = hh.serving(3)
 console.log(`rr: ${rr}`)
 cc.cash(7500)
+kk = alba[1]    //주방에 알바1호 배치
 kk.wash()
 
 

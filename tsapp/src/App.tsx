@@ -10,7 +10,8 @@
 //import CapsuleGo from "./components/CapsuleGo"
 //import CapsuleExamGo from "./components/CapsuleExamGo"
 //import InterfaceGo from "./components/InterfaceGo"
-import InterfaceMultiGo from "./components/InterfaceMultiGo"
+//import InterfaceMultiGo from "./components/InterfaceMultiGo"
+import StaticGo from "./components/StaticGo"
 
 function App() {
   
@@ -31,11 +32,13 @@ function App() {
       <CapsuleGo/>
       <CapsuleExamGo/>
       <InterfaceGo/>  
+      <InterfaceMultiGo/>
       */}
       
       
       
-      <InterfaceMultiGo/>
+      
+      <StaticGo/>
     </>
   )
 }
