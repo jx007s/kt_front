@@ -1,7 +1,38 @@
 import React from 'react';
 
+/*
+클래스,객체 라이프 사이클
+
+--------------------------   클래스 호출  : Math.round()
+1. 스태틱변수 공간확보
+2. 스태틱 메소드설정
+3. 스태틱변수대입(스태틱 메소드 호출)
+---------------------------   인스턴스 생성  : new Date()
+4. 멤버변수 공간확보
+5. 메소드 설정
+6. 멤버변수 대입(메소드 호출)
+---------------------------
+7. 생성자
+
+
+
+        static(클래스영역)          instance(힙)
+메모리      클래스                    힙
+동작        직접호출                  힙에 공간할당 후 접근
+            ClaSt                   cc1 = new ClaSt()
+접근        클래스로 어디서는가능      접근자에 의해 가능
+            ClaSt.sa                    cc1.aa
+호출        static->static          instance->instance,static
+            static->instance 불가
+사용         공용                       권한 및 보호
+*/
+
 
 class ClaSt{
+    constructor(){
+        console.log(`생성자 실행`)
+    }
+
     aa:string = this.initAA()
     bb:string = this.initBB()
     cc:string = this.initCC()
@@ -26,14 +57,38 @@ class ClaSt{
         return this.cc
     }
 
-    constructor(){
-        console.log(`생성자 실행`)
+    // static 변수 초기화로 인스턴스메소드 호출 불가
+    //static sa:string  = this.initAA()//static 변수
+    
+    
+    // static 접근 우선순위가 가장 높다
+    // class 호출, 접근시 1개의 변수 형태만 허용한다(공용)
+    // 클래스명으로 호출 가능
+    static sa:string = ClaSt.me_sa()
+
+    // static : 정적처리 
+    static me_sa(){
+        console.log(`me_sa() 실행`)
+        return "st_sa"
     }
+
+    static me_sb(){
+        console.log(`me_sb() 실행`)
+    }
+
+    
     toString(){
         return `${this.aa},${this.bb},${this.cc},${this.dd}`
     }
 }
+//ClaSt.me_sb() 호출시
+//ClaSt 이 먼저호출 ::> 스태틱변수 sa 초기화 실행 --> me_sa() 실행
+//이후 .me_sb() 실행
 
+ClaSt.me_sb()
+console.log(`ClaSt.sa : ${ClaSt.sa}`)
+//console.log(`ClaSt.aa : ${ClaSt.aa}`)
+console.log(`-------------------`)
 let cc1 = new ClaSt()
 console.log(`-------------------`)
 let cc2 = new ClaSt()
